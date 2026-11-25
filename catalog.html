@@ -23,15 +23,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.yookassa.ru" crossorigin>
+    <link rel="dns-prefetch" href="https://amanah-a7c74-default-rtdb.firebaseio.com">
     <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
     <link rel="dns-prefetch" href="https://securetoken.googleapis.com">
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="css/style.css?v=12">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest?v=3">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -354,9 +356,13 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=8"></script>
+    <script defer src="js/translations.js?v=17"></script>
     <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
     <script defer src="js/data.js"></script>
-    <script defer src="js/app.js?v=7"></script>
+    <script defer src="js/app.js?v=9"></script>
+    <script defer src="js/firebase-config.js?v=6"></script>
+    <script defer src="js/qa-notify.js?v=2"></script>
+    <script defer src="js/notifications.js?v=3"></script>
+    <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

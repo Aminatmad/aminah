@@ -347,6 +347,44 @@ function withFirebase(fn) {
     ensureFirebase().then(fn).catch(() => showToast(T('auth.firebaseError'), 'error'));
 }
 
+// Зеркалируем вход профиля в Firebase Auth проекта Q&A (amanah-a7c74).
+// Не блокирует и не ломает основной логин: если второй проект недоступен,
+// пользователь остаётся авторизованным в старом проекте.
+function mirrorQaAuth(email, pass, isRegister) {
+    try {
+        if (window.AmanahFirebase && typeof window.AmanahFirebase.linkAuth === 'function') {
+            window.AmanahFirebase.linkAuth(email, pass, isRegister);
+        }
+    } catch (e) { /* ignore */ }
+}
+
+// Если пользователь есть только в проекте Q&A (создан в консоли Firebase),
+// основной логин (старый проект) упадёт — пробуем Auth нового проекта.
+function tryQaAuthLogin(email, pass, onSuccess) {
+    const FB = window.AmanahFirebase;
+    if (!FB || typeof FB.linkAuth !== 'function') {
+        showToast(T('auth.wrongCredentials'), 'error');
+        return;
+    }
+    FB.linkAuth(email, pass, false).then((user) => {
+        if (user) {
+            onSuccess();
+            try { document.dispatchEvent(new CustomEvent('amanah:qaauthchange')); } catch (e) { /* ignore */ }
+        } else {
+            showToast(T('auth.wrongCredentials'), 'error');
+        }
+    });
+}
+
+// Выход из обоих проектов Firebase.
+function signOutQaAuth() {
+    try {
+        if (window.AmanahFirebase && typeof window.AmanahFirebase.signOut === 'function') {
+            window.AmanahFirebase.signOut();
+        }
+    } catch (e) { /* ignore */ }
+}
+
 // Стартуем загрузку сразу, но НЕ ждём её.
 ensureFirebase().catch(() => {});
 
@@ -1305,6 +1343,7 @@ function restoreScroll() {
 function openAuthModal() {
     if (currentUser) {
         if(confirm(T('auth.loggedInAs', { name: currentUser.displayName || currentUser.email }))) {
+            signOutQaAuth();
             withFirebase(() => auth.signOut().then(() => refreshUiAfterSync()));
         }
     } else {
@@ -1333,14 +1372,17 @@ function loginUser() {
     const pass = document.getElementById('login-pass').value.trim();
     if (!email || !pass) { showToast(T('auth.fillFields'), 'error'); return; }
 
+    const onSuccess = () => {
+        mirrorQaAuth(email, pass, false);
+        document.getElementById('auth-modal').classList.remove('active');
+        showToast(T('auth.welcome'), 'success');
+        refreshUiAfterSync();
+    };
+
     // UI обновится сам через onAuthStateChanged — перезагрузка страницы не нужна.
     withFirebase(() => auth.signInWithEmailAndPassword(email, pass)
-        .then(() => {
-            document.getElementById('auth-modal').classList.remove('active');
-            showToast(T('auth.welcome'), 'success');
-            refreshUiAfterSync();
-        })
-        .catch(() => showToast(T('auth.wrongCredentials'), 'error')));
+        .then(onSuccess)
+        .catch(() => tryQaAuthLogin(email, pass, onSuccess)));
 }
 
 function registerUser() {
@@ -1351,6 +1393,7 @@ function registerUser() {
 
     withFirebase(() => auth.createUserWithEmailAndPassword(email, pass)
         .then((userCredential) => {
+            mirrorQaAuth(email, pass, true);
             userCredential.user.sendEmailVerification();
             document.getElementById('auth-modal').classList.remove('active');
             showToast(T('auth.registerSuccess'), 'success');
@@ -1416,19 +1459,23 @@ function loginFromSettings() {
 
     if (!email || !pass) { showToast(T('auth.fillFields'), 'error'); return; }
 
+    const onSuccess = () => {
+        mirrorQaAuth(email, pass, false);
+        showToast(T('auth.welcome'), 'success');
+        document.getElementById('account-settings-modal').classList.remove('active');
+        refreshUiAfterSync();
+    };
+
     withFirebase(() => auth.signInWithEmailAndPassword(email, pass)
-        .then(() => {
-            showToast(T('auth.welcome'), 'success');
-            document.getElementById('account-settings-modal').classList.remove('active');
-            refreshUiAfterSync();
-        })
-        .catch(() => showToast(T('auth.wrongCredentials'), 'error')));
+        .then(onSuccess)
+        .catch(() => tryQaAuthLogin(email, pass, onSuccess)));
 }
 
 // Единая функция выхода. Используется модалкой AccountModal
 // (кнопка «Выйти из аккаунта») на страницах профиля и настроек.
 function logout() {
     if (!confirm(T('auth.logoutConfirm'))) return;
+    signOutQaAuth();
     withFirebase(() => auth.signOut().then(() => {
         if (window.AccountModal) window.AccountModal.close();
         else {

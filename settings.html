@@ -27,13 +27,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.yookassa.ru" crossorigin>
+    <link rel="dns-prefetch" href="https://amanah-a7c74-default-rtdb.firebaseio.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=9">
-    <link rel="stylesheet" href="css/premium.css?v=7">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <link rel="stylesheet" href="css/premium.css?v=9">
     <link rel="stylesheet" href="css/about.css?v=7">
-    <link rel="stylesheet" href="css/qa.css?v=3">
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/qa.css?v=5">
+    <link rel="stylesheet" href="css/admin.css?v=6">
+    <link rel="manifest" href="manifest.webmanifest?v=3">
     <meta name="theme-color" content="#f5f3ec">
 </head>
 <body>
@@ -70,6 +73,18 @@
             <p class="section-subtitle" data-i18n="settings.subtitle">Настрой приложение под себя</p>
 
             <main class="list-layout">
+                <!-- 1. МОЙ ПРОФИЛЬ (ведёт сразу на редактирование имени/email/пароля) -->
+                <div class="card" id="settings-profile-card" onclick="window.location.href='edit-profile.html'">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="settings-profile-title" data-i18n="settings.account.profile">Мой профиль</h3>
+                        <p id="settings-profile-desc" data-i18n="settings.account.loginDesc">Войдите, чтобы сохранять прогресс</p>
+                    </div>
+                </div>
+
+                <!-- 2. AMANAH PREMIUM -->
                 <div class="card premium-entry" onclick="Premium.open()">
                     <div class="icon-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-1.6 11H4.6L3 7z"/><path d="M4.6 21h14.8"/></svg>
@@ -81,16 +96,19 @@
                     </div>
                 </div>
 
-                <div class="card" onclick="openAccountSettings()">
+                <!-- 3. АДМИН-ПАНЕЛЬ (только для админов из admins/) -->
+                <div class="card admin-entry" id="admin-entry" hidden onclick="window.location.href='admin.html'">
                     <div class="icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
                     </div>
                     <div class="card-content">
-                        <h3 id="settings-profile-title" data-i18n="settings.account.login">Вход в аккаунт</h3>
-                        <p id="settings-profile-desc" data-i18n="settings.account.loginDesc">Войдите, чтобы сохранять прогресс</p>
+                        <h3 data-i18n="settings.admin.title">Админ-панель</h3>
+                        <p data-i18n="settings.admin.desc">Вопросы пользователей и ответы специалистов</p>
+                        <span class="admin-entry__tag" data-i18n="settings.admin.badge">ADMIN</span>
                     </div>
                 </div>
 
+                <!-- 4. ТЕМА ОФОРМЛЕНИЯ -->
                 <div class="card" onclick="toggleTheme()">
                     <div class="icon-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -101,6 +119,23 @@
                     </div>
                 </div>
 
+                <!-- 5. УВЕДОМЛЕНИЕ (вкл / выкл) -->
+                <div class="card notify-entry" id="notify-entry">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="settings.notify.title">Уведомление</h3>
+                        <p data-i18n="settings.notify.desc">Ответы специалистов и новые вопросы</p>
+                        <p class="notify-entry__hint" id="notify-hint">Системное разрешение остаётся в браузере; переключатель управляет уведомлениями внутри приложения.</p>
+                    </div>
+                    <button class="notify-switch is-on" id="notify-toggle" type="button" role="switch" aria-checked="true">
+                        <span class="notify-switch__track" aria-hidden="true"><span class="notify-switch__thumb"></span></span>
+                        <span class="notify-switch__label" id="notify-state-label" data-i18n="settings.notify.on">Включены</span>
+                    </button>
+                </div>
+
+                <!-- 6. ЯЗЫК ПРИЛОЖЕНИЯ -->
                 <div class="card" onclick="I18N.openSwitcher()">
                     <div class="icon-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -111,6 +146,19 @@
                     </div>
                 </div>
 
+                <!-- 7. ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ -->
+                <div class="card privacy-entry" onclick="window.location.href='privacy.html'">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="settings.privacy.title">Политика конфиденциальности</h3>
+                        <p data-i18n="settings.privacy.desc">Как мы собираем и защищаем ваши данные</p>
+                    </div>
+                    <svg class="about-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+
+                <!-- 8. О ПРИЛОЖЕНИИ -->
                 <div class="card about-entry" onclick="About.open()">
                     <div class="icon-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -123,6 +171,15 @@
                     <svg class="about-entry__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
                 </div>
             </main>
+
+            <!-- 9. УДАЛЕНИЕ АККАУНТА (в самом низу) -->
+            <div class="settings-danger">
+                <button class="btn-danger" id="delete-account-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    <span data-i18n="settings.delete.button">Удалить аккаунт</span>
+                </button>
+                <p class="settings-danger__hint" data-i18n="settings.delete.hint">Прогресс, вопросы и данные профиля будут стёрты без возможности восстановления</p>
+            </div>
         </section>
 
         <!-- ===================== ЭКРАН «AMANAH PREMIUM» ===================== -->
@@ -281,14 +338,27 @@
         </section>
     </div>
 
-    <!-- МОДАЛКА-ЗАГЛУШКА ОПЛАТЫ -->
+    <!-- ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ АККАУНТА -->
+    <div class="modal-overlay" id="delete-confirm-modal">
+        <div class="modal-content delete-confirm" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-heading">
+            <div class="delete-confirm__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            </div>
+            <h3 id="delete-confirm-heading" data-i18n="settings.delete.title">Вы уверены?</h3>
+            <p data-i18n="settings.delete.text">Весь ваш прогресс и данные будут безвозвратно удалены</p>
+            <button class="modal-btn modal-btn--danger" id="delete-confirm-btn" type="button" data-i18n="settings.delete.confirm">Да, удалить аккаунт</button>
+            <button class="modal-btn modal-btn--muted" id="delete-cancel-btn" type="button" data-i18n="common.cancel">Отмена</button>
+        </div>
+    </div>
+
+    <!-- ИНФОРМАЦИОННОЕ ОКНО ОПЛАТЫ (текст подставляет js/premium.js) -->
     <div class="modal-overlay premium-pay" id="premium-pay-modal">
         <div class="modal-content" role="dialog" aria-modal="true">
             <div class="premium-pay__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
             </div>
-            <h3 data-i18n="premium.payTitle">Оплата подписки</h3>
-            <p data-i18n="premium.payText">Перенаправление на страницу оплаты (СБП/ЮKassa)…</p>
+            <h3 id="premium-pay-title">Оплата подписки</h3>
+            <p id="premium-pay-text">Перенаправление на страницу оплаты (СБП/ЮKassa)…</p>
             <p class="premium-pay__plan" id="premium-pay-plan"></p>
             <button class="modal-btn" id="premium-pay-ok" type="button" data-i18n="premium.payOk">Понятно</button>
         </div>
@@ -355,46 +425,22 @@
         <a href="profile.html" class="nav-item active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=8"></script>
+    <script defer src="js/translations.js?v=17"></script>
     <script defer src="js/account-modal.js"></script>
     <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
     <script defer src="js/data.js"></script>
-    <script defer src="js/app.js?v=7"></script>
-    <script defer src="js/premium.js?v=7"></script>
+    <script defer src="js/app.js?v=9"></script>
+    <script defer src="js/firebase-config.js?v=6"></script>
+    <script defer src="js/qa-notify.js?v=2"></script>
+    <script defer src="js/payment-config.js?v=2"></script>
+    <script defer src="js/payment.js?v=1"></script>
+    <script defer src="js/premium.js?v=9"></script>
     <script defer src="js/about.js?v=7"></script>
-    <script defer src="js/qa.js?v=2"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const updateSettingsCards = () => {
-                const titleEl = document.getElementById('settings-profile-title');
-                const descEl = document.getElementById('settings-profile-desc');
-                const themeEl = document.getElementById('settings-theme-value');
-                const langEl = document.getElementById('settings-language-value');
-
-                if (typeof currentUser !== 'undefined' && currentUser) {
-                    if (titleEl) titleEl.innerText = typeof T === 'function' ? T('settings.account.profile') : 'Мой профиль';
-                    if (descEl) descEl.innerText = currentUser.displayName || currentUser.email;
-                } else if (titleEl && descEl && typeof T === 'function') {
-                    titleEl.innerText = T('settings.account.login');
-                    descEl.innerText = T('settings.account.loginDesc');
-                }
-
-                if (themeEl && typeof T === 'function') {
-                    themeEl.innerText = (typeof isDarkTheme === 'function' && isDarkTheme())
-                        ? T('settings.themeDark')
-                        : T('settings.themeLight');
-                }
-
-                if (langEl && window.I18N && typeof window.I18N.getName === 'function') {
-                    langEl.innerText = window.I18N.getName();
-                }
-            };
-
-            updateSettingsCards();
-            document.addEventListener('amanah:authchange', updateSettingsCards);
-            document.addEventListener('amanah:languagechange', updateSettingsCards);
-            document.addEventListener('amanah:themechange', updateSettingsCards);
-        });
-    </script>
+    <script defer src="js/qa.js?v=8"></script>
+    <script defer src="js/admin-access.js?v=1"></script>
+    <script defer src="js/settings-cards.js?v=2"></script>
+    <script defer src="js/account-delete.js?v=2"></script>
+    <script defer src="js/nav-prefetch.js?v=1"></script>
+    <script defer src="js/notifications.js?v=3"></script>
 </body>
 </html>

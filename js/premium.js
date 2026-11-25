@@ -2,7 +2,7 @@
    AMANAH PREMIUM · экран подписки (Настройки) и баннер профиля
    Использует из js/app.js: T, isPro, lsGet/lsSet, showPage, openAuthModal.
    Статус подписки: isPro() + локальный демо-переключатель настроек.
-   Оплата пока — заглушка (модалка «Перенаправление…»).
+   Оплата: js/payment.js (ЮKassa, тестовый режим из браузера).
    ============================================================ */
 (function (window, document) {
     'use strict';
@@ -11,6 +11,8 @@
     var DEMO_KEY = 'amanah_premium_demo';
     var TARGET_KEY = 'amanah_premium_target';
     var selectedPlan = 'year';
+    var authSettled = false;   // сессия Firebase восстановлена (нет ложной плашки «войдите»)
+    var paying = false;        // защита от двойного клика по «Оформить»
 
     function t(key, vars, fallback) {
         return (typeof window.T === 'function') ? window.T(key, vars, fallback)
@@ -32,8 +34,61 @@
         return demoEnabled();
     }
 
-    function isGuest() {
-        return !(typeof window.currentUser !== 'undefined' && window.currentUser);
+    /* ---------- Надёжная проверка входа ----------
+       В app.js пользователь объявлен как `let currentUser` — это НЕ
+       свойство window! Старая проверка window.currentUser поэтому всегда
+       считала авторизованного гостем: отсюда и ложная плашка, и уход на
+       profile.html?auth=1 (там app.js открывает модалку входа).
+       Берём пользователя из трёх источников, prioritizing [DEFAULT] Auth. */
+    function authUser() {
+        /* 1) [DEFAULT] Firebase Auth — профиль и прогресс */
+        try {
+            if (window.firebase && typeof window.firebase.auth === 'function') {
+                var inst = window.firebase.auth();
+                if (inst && inst.currentUser) return inst.currentUser;
+            }
+        } catch (e) { /* SDK ещё загружается */ }
+
+        /* 2) Лексическая переменная app.js (let currentUser) */
+        try {
+            if (typeof currentUser !== 'undefined' && currentUser) return currentUser;
+        } catch (e) { /* ignore */ }
+
+        /* 3) Именованное QA-приложение — только РЕАЛЬНЫЙ аккаунт,
+              не анонимный технический пользователь questions/ */
+        try {
+            var FB = window.AmanahFirebase;
+            if (FB && typeof FB.currentUser === 'function') {
+                var u = FB.currentUser();
+                if (u && u.email && !u.isAnonymous) return u;
+            }
+        } catch (e) { /* ignore */ }
+        return null;
+    }
+
+    function isGuest() { return !authUser(); }
+
+    /* Ждём восстановления сессии, чтобы в первые миллисекунды не принять
+       авторизованного пользователя за гостя. Максимум ~1.8 с. */
+    function resolveUser() {
+        var u = authUser();
+        if (u) return Promise.resolve(u);
+
+        return new Promise(function (resolve) {
+            var done = false;
+            function finish() {
+                if (done) return;
+                done = true;
+                document.removeEventListener('amanah:authchange', onChange);
+                resolve(authUser());
+            }
+            function onChange() { if (authUser()) finish(); }
+            document.addEventListener('amanah:authchange', onChange);
+            try {
+                if (typeof window.withFirebase === 'function') window.withFirebase(onChange);
+            } catch (e) { /* ignore */ }
+            setTimeout(finish, 1800);
+        });
     }
 
     /* Дата окончания: для уже активной подписки без даты ставим +1 год,
@@ -100,13 +155,99 @@
         });
     }
 
-    /* ---------- Модалка-заглушка оплаты ---------- */
-    function openPay() {
-        var planEl = $('premium-pay-plan');
-        if (planEl) planEl.textContent = t('premium.payPlan', { plan: planLabel(selectedPlan) },
+    /* ---------- Оплата через ЮKassa (js/payment.js) ----------
+       Выбранный тариф -> POST /v3/payments -> confirmation_url -> редирект.
+       Пока ключи не вписаны (или включён принудительный DEMO_MODE),
+       показываем информационное окно вместо ухода на несуществующий URL. */
+    function showDemoResult(data) {
+        var modal = $('premium-pay-modal');
+        if (!modal) return;
+        var h = modal.querySelector('h3');
+        var p = modal.querySelector('p');
+        var plan = modal.querySelector('#premium-pay-plan');
+        if (h) h.textContent = t('payment.demoTitle', null, 'Тестовый режим оплаты');
+        if (p) p.textContent = t('payment.demoText', null,
+            'Ключи ЮKassa ещё не вставлены. Запрос создан в тестовом режиме — списания нет. ' +
+            'Для реальной оплаты впишите ключи в js/payment-config.js и перенесите их на сервер.');
+        if (plan) plan.textContent = t('payment.demoPlan', { plan: planLabel(selectedPlan), id: (data && data.id) || '—' },
             'Тариф: ' + planLabel(selectedPlan));
-        var m = $('premium-pay-modal');
-        if (m) m.classList.add('active');
+        modal.classList.add('active');
+    }
+
+    /* Гостю — только просьба войти (плашка уже на экране), БЕЗ редиректа
+       и БЕЗ модалки авторизации. */
+    function showGuestHint() {
+        var guest = $('premium-guest');
+        if (guest) {
+            guest.hidden = false;
+            guest.classList.add('is-attention');
+            try { guest.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        }
+        if (typeof window.showToast === 'function') {
+            window.showToast(t('premium.guestHint', null,
+                'Войдите в аккаунт, чтобы оформить и привязать подписку.'), 'error');
+        }
+    }
+
+    function setCtaBusy(on) {
+        var cta = $('premium-cta');
+        if (!cta) return;
+        if (on) {
+            cta.dataset.originalText = cta.textContent;
+            cta.disabled = true;
+            cta.classList.add('is-busy');
+            cta.textContent = t('premium.paying', null, 'Перенаправляем на оплату…');
+        } else {
+            cta.disabled = false;
+            cta.classList.remove('is-busy');
+            if (cta.dataset.originalText) cta.textContent = cta.dataset.originalText;
+        }
+    }
+
+    function openPay() {
+        if (paying) return;
+        paying = true;
+
+        /* Авторизован -> СРАЗУ создаём платёж и редиректим на ЮKassa.
+           Гость -> показываем просьбу войти и остаёмся на странице. */
+        resolveUser().then(function (user) {
+            if (!user) { showGuestHint(); paying = false; return null; }
+
+            var P = window.AmanahPayment;
+            if (!P || typeof P.createPayment !== 'function') {
+                if (typeof window.showToast === 'function') {
+                    window.showToast(t('payment.unavailable', null, 'Модуль оплаты не загружен'), 'error');
+                }
+                paying = false;
+                return null;
+            }
+
+            setCtaBusy(true);
+            return P.createPayment(selectedPlan).then(function (data) {
+                var url = data && data.confirmation && data.confirmation.confirmation_url;
+                if (!url) {
+                    var err = new Error('NO_CONFIRMATION_URL');
+                    err.code = 'payment/no-url';
+                    throw err;
+                }
+                /* Пока ключи-заглушки — тестовое информационное окно.
+                   Как только вписаны реальные ключи — сразу редирект. */
+                if (data.demo) { showDemoResult(data); return; }
+                window.location.assign(url);
+            }).catch(function (err) {
+                console.warn('[AMANAH] Оплата не создана:', err);
+                if (typeof window.showToast === 'function') {
+                    window.showToast(t('payment.error', { message: (err && err.message) || '' },
+                        'Не удалось создать платёж. Попробуйте позже.'), 'error');
+                }
+            }).then(function () {
+                setCtaBusy(false);
+                paying = false;
+            });
+        }).catch(function () {
+            setCtaBusy(false);
+            paying = false;
+        });
     }
 
     function closePay() {
@@ -161,7 +302,9 @@
             if (until) until.textContent = t('premium.activeUntil', { date: formatDate(ensureUntil()) },
                 'У вас активна подписка до ' + formatDate(ensureUntil()));
         }
-        if (guest) guest.hidden = active || !isGuest() || !$('premium-page');
+        /* Плашка «войдите» не мелькает до восстановления сессии и полностью
+           скрыта, если auth.currentUser существует. */
+        if (guest) guest.hidden = active || !authSettled || !isGuest() || !$('premium-page');
 
         var demoBtn = $('premium-demo-btn');
         if (demoBtn) demoBtn.textContent = demoEnabled()
@@ -251,13 +394,22 @@
             if (e.key === 'Escape') closePay();
         });
         document.addEventListener('amanah:languagechange', render);
-        document.addEventListener('amanah:authchange', render);
+        document.addEventListener('amanah:authchange', function () {
+            authSettled = true;   // Firebase сообщил состояние входа
+            render();
+        });
         document.addEventListener('amanah:premiumchange', render);
     }
 
     function init() {
         bind();
         render();
+
+        /* Страховка: если событие входа не пришло (офлайн), не держим
+           плашку в неопределённости вечно — через 2 с фиксируем состояние. */
+        setTimeout(function () {
+            if (!authSettled) { authSettled = true; render(); }
+        }, 2000);
 
         // Прямая ссылка на экран Премиум (из карты Сиры / закрытых книг / баннера)
         var params = new URLSearchParams(window.location.search);

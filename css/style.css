@@ -2092,3 +2092,278 @@ select {
         scroll-behavior: auto !important;
     }
 }
+
+/* ============================================================
+   ТОСТ «Вам пришел ответ на вопрос!» (js/qa-notify.js)
+   Сверху экрана — не перекрывает нижнюю навигацию и языковую кнопку.
+   Плавно выезжает, висит 4 секунды и плавно уходит. Клик -> qa.html
+   ============================================================ */
+.qa-answer-toast {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffdf6 0%, #f4e9cd 100%);
+    border: 1px solid rgba(181, 138, 43, .55);
+    border-inline-start: 4px solid var(--gold);
+    box-shadow: 0 16px 40px rgba(15, 48, 32, .24);
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0;
+    transform: translate(-50%, -160%);
+    transition: transform .45s cubic-bezier(.2, .8, .3, 1), opacity .4s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.qa-answer-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+.qa-answer-toast.is-leaving {
+    opacity: 0;
+    transform: translate(-50%, -160%);
+}
+.qa-answer-toast:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+.qa-answer-toast__icon {
+    flex: 0 0 auto;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    color: #fff8e6;
+    background: linear-gradient(145deg, #1f5138, #2e7049);
+    border: 1px solid rgba(217, 180, 90, .55);
+    box-shadow: 0 4px 12px rgba(15, 48, 32, .25);
+}
+.qa-answer-toast__icon svg { width: 20px; height: 20px; }
+.qa-answer-toast__body { display: flex; flex-direction: column; min-width: 0; }
+.qa-answer-toast__title {
+    font-size: 13.5px; font-weight: 800; line-height: 1.35;
+    color: var(--text); overflow-wrap: anywhere;
+}
+.qa-answer-toast__hint {
+    margin-top: 2px;
+    font-size: 11px; font-weight: 600;
+    color: var(--gold);
+}
+.qa-answer-toast__arrow {
+    flex: 0 0 auto;
+    width: 17px; height: 17px;
+    color: var(--gold);
+    display: flex; align-items: center;
+}
+.qa-answer-toast__arrow svg { width: 17px; height: 17px; }
+
+html[data-theme="dark"] .qa-answer-toast {
+    background: linear-gradient(135deg, #243528 0%, #3a3220 100%);
+    border-color: rgba(217, 180, 90, .5);
+    color: var(--text);
+}
+html[data-theme="dark"] .qa-answer-toast__title { color: #fff8e6; }
+html[data-theme="dark"] .qa-answer-toast__hint { color: #f0d68c; }
+html[dir="rtl"] .qa-answer-toast { text-align: right; }
+html[dir="rtl"] .qa-answer-toast__arrow svg { transform: scaleX(-1); }
+html[lang="ar"] .qa-answer-toast { font-family: 'Cairo', 'Montserrat', sans-serif; }
+
+@media (max-width: 400px) {
+    .qa-answer-toast { gap: 9px; padding: 10px 12px; }
+    .qa-answer-toast__icon { width: 34px; height: 34px; }
+    .qa-answer-toast__title { font-size: 12.5px; }
+}
+
+/* ============================================================
+   РЕДАКТИРОВАНИЕ ПРОФИЛЯ · ПОЛИТИКА · УДАЛЕНИЕ АККАУНТА
+   ============================================================ */
+.btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; padding: 14px 20px;
+    border: none; border-radius: var(--radius-md, 18px);
+    background: linear-gradient(135deg, #f5dfa0, #c99b34);
+    color: #1b3a26; font-family: inherit; font-size: 13px; font-weight: 800;
+    letter-spacing: .3px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(181, 138, 43, .22);
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary[disabled], .btn-primary.is-busy { opacity: .65; cursor: progress; transform: none; }
+
+.edit-card {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 24px 22px 26px; margin-bottom: 16px;
+    border-radius: var(--radius-lg, 24px);
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.edit-card[hidden], .edit-guest[hidden] { display: none !important; }
+.edit-card__avatar {
+    width: 64px; height: 64px; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--gold);
+    background: var(--surface-2); border: 1px solid rgba(181, 138, 43, .4);
+}
+.edit-card__avatar svg { width: 34px; height: 34px; }
+.edit-card .form-label { margin-top: 12px; }
+.edit-card .form-input { font-size: 16px; width: 100%; box-sizing: border-box; }
+.edit-card__hint {
+    margin: 2px 0 10px; font-size: 11px; line-height: 1.55; color: var(--muted);
+}
+.edit-card .btn-primary { margin-top: 18px; }
+
+.edit-guest {
+    padding: 34px 22px; text-align: center;
+    border-radius: var(--radius-lg, 24px);
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.edit-guest__icon {
+    width: 58px; height: 58px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--gold); background: var(--surface-2);
+}
+.edit-guest__icon svg { width: 30px; height: 30px; }
+.edit-guest h3 { font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.edit-guest p { font-size: 13px; line-height: 1.65; color: var(--muted); margin-bottom: 20px; }
+.edit-guest .btn-primary { max-width: 260px; }
+/* ---------- Действия с аккаунтом (edit-profile.html) ---------- */
+.edit-actions { display: grid; gap: 12px; margin-top: 18px; }
+.edit-action-card {
+    width: 100%; box-sizing: border-box;
+    font-family: inherit; text-align: start;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    -webkit-appearance: none; appearance: none;
+}
+.edit-action-card .card-content { flex: 1; min-width: 0; }
+.edit-action-card .card-content h3 { font-size: 14px; font-weight: 800; color: var(--text); }
+.edit-action-card .card-content p { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.edit-action-card .icon-box svg { width: 22px; height: 22px; }
+.edit-action-card--logout { border-color: var(--border-strong); }
+.edit-action-card--logout .icon-box { color: var(--muted); }
+.edit-action-card--danger {
+    border-color: rgba(220, 70, 60, .45);
+    background: linear-gradient(135deg, #fdecea, #f8d7d2);
+}
+.edit-action-card--danger .icon-box { color: #c0392b; background: rgba(255, 255, 255, .55); }
+.edit-action-card--danger .card-content h3 { color: #a32119; }
+.edit-action-card--danger .card-content p { color: #a3605a; }
+html[data-theme="dark"] .edit-action-card--danger {
+    background: linear-gradient(135deg, #3a1d1b, #2a1715);
+    border-color: rgba(255, 107, 94, .45);
+}
+html[data-theme="dark"] .edit-action-card--danger .icon-box { background: rgba(255, 255, 255, .06); color: #ff8f80; }
+html[data-theme="dark"] .edit-action-card--danger .card-content h3 { color: #ffb3a9; }
+html[data-theme="dark"] .edit-action-card--danger .card-content p { color: #d9a49e; }
+
+/* ---------- Шестерёнка в шапке: ровная, без обрезки ---------- */
+.compass-icon-mini--gear { display: flex; align-items: center; justify-content: center; }
+.compass-icon-mini--gear svg { width: 29px; height: 29px; overflow: visible; }
+
+/* ---------- Политика конфиденциальности ---------- */
+.privacy-doc {
+    padding: 26px 22px 30px;
+    border-radius: var(--radius-lg, 24px);
+    background: linear-gradient(165deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.privacy-doc__emblem {
+    width: 58px; height: 58px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 18px; color: var(--gold);
+    background: var(--surface-2); border: 1px solid rgba(181, 138, 43, .35);
+}
+.privacy-doc__emblem svg { width: 30px; height: 30px; }
+.privacy-doc__eyebrow {
+    display: block; margin-bottom: 6px;
+    font-size: 10px; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--gold);
+}
+.privacy-doc__title {
+    font-size: 24px; font-weight: 800; line-height: 1.3;
+    color: var(--primary); margin-bottom: 22px;
+}
+.privacy-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+.privacy-list li {
+    display: flex; align-items: flex-start; gap: 13px;
+    padding: 14px 16px; border-radius: var(--radius-md, 18px);
+    background: var(--surface); border: 1px solid var(--border);
+}
+.privacy-list__num {
+    flex: 0 0 auto; width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 12px; font-weight: 800;
+    color: #1b3a26; background: linear-gradient(135deg, #f5dfa0, #c99b34);
+}
+.privacy-list p { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--text-soft); }
+.privacy-contacts {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px; border-radius: var(--radius-md, 18px);
+    background: linear-gradient(135deg, var(--surface), var(--gold-soft));
+    border: 1px solid rgba(181, 138, 43, .4);
+}
+.privacy-contacts__icon {
+    flex: 0 0 auto; width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--gold); background: var(--surface-2);
+}
+.privacy-contacts__icon svg { width: 21px; height: 21px; }
+.privacy-contacts__label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.privacy-contacts__link {
+    font-size: 15px; font-weight: 800; color: var(--primary);
+    text-decoration: none; overflow-wrap: anywhere;
+}
+.privacy-contacts__link:hover { text-decoration: underline; }
+html[lang="ar"] .privacy-doc__title,
+html[lang="ar"] .privacy-list p { font-family: 'Cairo', 'Montserrat', sans-serif; }
+
+/* ---------- Удаление аккаунта ---------- */
+.settings-danger { margin-top: 26px; padding-bottom: 18px; text-align: center; }
+.btn-danger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; padding: 15px 20px;
+    border: 1px solid rgba(220, 70, 60, .55); border-radius: var(--radius-md, 18px);
+    background: linear-gradient(135deg, #fdecea, #f8d7d2);
+    color: #a32119; font-family: inherit; font-size: 13px; font-weight: 800;
+    letter-spacing: .3px; cursor: pointer;
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn-danger:hover { transform: translateY(-2px); filter: brightness(.98); box-shadow: 0 8px 20px rgba(200, 60, 50, .18); }
+.btn-danger svg { width: 18px; height: 18px; }
+.btn-danger[hidden] { display: none !important; }
+.settings-danger__hint { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
+html[data-theme="dark"] .btn-danger {
+    background: linear-gradient(135deg, #3a1d1b, #2a1715);
+    border-color: rgba(255, 107, 94, .45); color: #ffb3a9;
+}
+html[data-theme="dark"] .privacy-list li { background: var(--surface-2); }
+html[data-theme="dark"] .edit-card,
+html[data-theme="dark"] .privacy-doc { background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
+
+.delete-confirm { text-align: center; }
+.delete-confirm__icon {
+    width: 58px; height: 58px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: #c0392b; background: #fdecea;
+    border: 1px solid rgba(220, 70, 60, .35);
+}
+.delete-confirm__icon svg { width: 30px; height: 30px; }
+.delete-confirm h3 { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 9px; }
+.delete-confirm p { font-size: 13.5px; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+.delete-confirm .modal-btn { margin-top: 8px; }
+html[data-theme="dark"] .delete-confirm__icon { background: #3a1d1b; color: #ff8f80; }
+
+@media (max-width: 560px) {
+    .edit-card, .privacy-doc { padding: 20px 16px 24px; }
+    .edit-card .form-input { font-size: 16px; }
+    .privacy-doc__title { font-size: 20px; }
+    .privacy-list p { font-size: 13px; }
+}
+

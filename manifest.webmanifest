@@ -1,10 +1,16 @@
 {
   "name": "AMANAH",
   "short_name": "AMANAH",
-  "start_url": "./",
+  "description": "Твоя религия — твой аманат: знания, Сира, дуа и вопросы специалистам",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#f5f3ec",
   "theme_color": "#f5f3ec",
+  "categories": ["education", "lifestyle", "books"],
   "icons": [
     {
       "src": "images/ico-192.jpg",

@@ -1,22 +1,22 @@
 /* ============================================================
    AMANAH · «Вопрос-Ответ» (Premium)
-   - вопросы хранятся в localStorage в привязке к профилю:
-     amanah_qa_<uid> (getActiveUid() из js/app.js, гость -> 'guest')
-   - авто-ответ через 3 секунды после отправки (для теста без сервера)
-   - таймеры возобновляются после перезагрузки страницы
-   - статус Премиума: isPro() из js/app.js (вкл. демо-переключатель)
-   - все строки локализованы ключами qa.* в js/translations.js
+   - вопросы сохраняются в Firebase Realtime Database: questions/
+   - живая подписка on('value'): ответ администратора появляется мгновенно
+   - localStorage — офлайн-кэш (если сеть/SDK недоступны)
+   - Premium-гейт, локализация qa.*, RTL — как раньше
    ============================================================ */
 (function (window, document) {
     'use strict';
 
     var PREFIX = 'amanah_qa_';
     var DEMO_KEY = 'amanah_premium_demo';
-    var DELAY = 3000;          // 3 секунды до авто-ответа
     var MIN_LEN = 10;
     var MAX_LEN = 1000;
 
-    var timers = {};           // id -> timeout (чтобы не дублировать)
+    var remoteItems = [];      // ВСЕ вопросы из Firebase; фильтруем при отрисовке
+    var firebaseReady = false;
+    var firebaseSubscribed = false;
+    var accessReady = false;   // проверка Auth + Premium завершена (нет мигания)
 
     /* ---------- Утилиты ---------- */
     function t(key, vars, fallback) {
@@ -45,8 +45,11 @@
         });
     }
 
-    /* uid профиля: сначала кэш app.js, затем глобальная привязка currentUser */
     function activeUid() {
+        var FB = window.AmanahFirebase;
+        if (FB && typeof FB.identity === 'function') {
+            try { return FB.identity().uid; } catch (e) { /* ignore */ }
+        }
         try {
             if (typeof window.getActiveUid === 'function') {
                 var uid = window.getActiveUid();
@@ -54,15 +57,30 @@
             }
         } catch (e) { /* ignore */ }
         try {
-            /* currentUser — глобальная let-привязка из app.js (не свойство window) */
             if (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) {
                 return String(currentUser.uid);
             }
         } catch (e) { /* ignore */ }
-        return 'guest';
+        return lsGet('amanah_qa_uid') || 'guest';
     }
 
     function storeKey() { return PREFIX + activeUid(); }
+
+    /* «Вошёл в профиль» = реальный аккаунт, а не просто анонимный
+       токен Firebase (он нужен лишь для доступа к RTDB). */
+    function isLoggedIn() {
+        var FB = window.AmanahFirebase;
+        if (FB && typeof FB.isRealAccount === 'function') {
+            try { return FB.isRealAccount(); } catch (e) { return false; }
+        }
+        if (FB && typeof FB.currentUser === 'function') {
+            try { return !!FB.currentUser(); } catch (e) { return false; }
+        }
+        try {
+            if (typeof currentUser !== 'undefined' && currentUser) return true;
+        } catch (e) { /* ignore */ }
+        return false;
+    }
 
     function hasPro() {
         if (typeof window.isPro === 'function' && window.isPro()) return true;
@@ -74,39 +92,16 @@
 
     function readItems() {
         var raw = lsGet(storeKey());
-        if (raw == null) return null;              // null = первый визит
+        if (raw == null) return [];
         try {
             var arr = JSON.parse(raw);
-            return Array.isArray(arr) ? arr : [];
+            if (!Array.isArray(arr)) return [];
+            /* Старые демо-вопросы (с готовым «автоответом») больше не показываем */
+            return arr.filter(function (i) { return i && !i.demo; });
         } catch (e) { return []; }
     }
 
     function writeItems(items) { lsSet(storeKey(), JSON.stringify(items)); }
-
-    /* Два примера истории при первом заходе: один с ответом, один «В обработке».
-       Помечены demo + auto:false — авто-ответ к ним не применяется, поэтому
-       статус «В обработке» остаётся видимым на экране. */
-    function seedItems() {
-        var now = Date.now();
-        return [
-            {
-                id: 'demo-answered', demo: true, auto: false,
-                textKey: 'qa.demo.q1', answerKey: 'qa.demo.a1',
-                createdAt: now - 2 * 86400000,
-                status: 'answered', answeredAt: now - 86400000
-            },
-            {
-                id: 'demo-pending', demo: true, auto: false,
-                textKey: 'qa.demo.q2', answerKey: null,
-                createdAt: now - 3 * 3600000,
-                status: 'pending'
-            }
-        ];
-    }
-
-    function ensureSeed() {
-        if (lsGet(storeKey()) == null) writeItems(seedItems());
-    }
 
     function fmtDate(ts) {
         var map = { ru: 'ru-RU', en: 'en-GB', ar: 'ar-EG' };
@@ -117,6 +112,65 @@
         } catch (e) {
             return new Date(ts).toLocaleString();
         }
+    }
+
+    /* ---------- Firebase ---------- */
+    function fbItemToUi(q) {
+        return {
+            id: 'fb-' + q.key,
+            fbKey: q.key,
+            text: q.text || '',
+            createdAt: q.createdAt || Date.now(),
+            status: (q.status === 'Отвечено' || q.answer) ? 'answered' : 'pending',
+            answer: q.answer || '',
+            answeredAt: q.answeredAt || null,
+            remote: true
+        };
+    }
+
+    function displayItems() {
+        var FB = window.AmanahFirebase;
+        var ids = (FB && typeof FB.myIds === 'function') ? FB.myIds() : [];
+        var local = readItems() || [];
+        var out = [];
+        var remoteKeys = {};
+
+        remoteItems
+            .filter(function (q) { return ids.indexOf(String(q.userId || '')) >= 0; })
+            .map(fbItemToUi)
+            .forEach(function (r) {
+                if (r.fbKey) remoteKeys[r.fbKey] = true;
+                out.push(r);
+            });
+
+        local.forEach(function (i) {
+            /* Если Firebase уже вернул этот вопрос — локальную копию не дублируем */
+            if (i.fbKey && remoteKeys[i.fbKey]) return;
+            out.push(i);
+        });
+
+        return out.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    }
+
+    function subscribeFirebase() {
+        var FB = window.AmanahFirebase;
+        if (firebaseSubscribed || !FB || typeof FB.watchQuestions !== 'function' || !$('qa-page')) return;
+        firebaseSubscribed = true;
+
+        FB.watchQuestions(function (list) {
+            /* Храним все вопросы; фильтр по myIds() применяется в displayItems(),
+               поэтому смена аккаунта не требует повторной подписки */
+            remoteItems = list.slice();
+            firebaseReady = true;
+            renderList();
+        }, function () {
+            firebaseReady = false;
+            renderList();
+        }).catch(function () {
+            /* Firebase недоступен — работаем на локальном кэше */
+            firebaseReady = false;
+            renderList();
+        });
     }
 
     /* ---------- Иконки ---------- */
@@ -167,7 +221,7 @@
     function renderList() {
         var list = $('qa-list');
         if (!list) return;
-        var items = readItems() || [];
+        var items = displayItems();
         var count = $('qa-count');
         if (count) count.textContent = String(items.length);
 
@@ -198,65 +252,18 @@
         input.style.textAlign = l === 'ar' ? 'right' : 'left';
     }
 
-    /* ---------- Авто-ответ ---------- */
-    function flash(id) {
-        var el = document.querySelector('[data-qa-id="' + id + '"]');
-        if (!el) return;
-        el.classList.add('qa-item--fresh');
-        setTimeout(function () { el.classList.remove('qa-item--fresh'); }, 1800);
-    }
-
-    function resolveAnswer(id, quiet) {
-        var items = readItems() || [];
-        var changed = false;
-        items.forEach(function (it) {
-            if (it.id === id && it.status === 'pending') {
-                it.status = 'answered';
-                it.answeredAt = Date.now();
-                changed = true;
-            }
-        });
-        if (!changed) return;
-        writeItems(items);
-        renderList();
-        if (!quiet) {
-            flash(id);
-            toast(t('qa.toast.answered', null, 'Ответ специалиста получен'), 'success');
-        }
-    }
-
-    function scheduleAnswer(id, wait, quiet) {
-        if (timers[id]) clearTimeout(timers[id]);
-        timers[id] = setTimeout(function () {
-            delete timers[id];
-            resolveAnswer(id, quiet);
-        }, Math.max(0, wait));
-    }
-
-    /* При загрузке: досылаем ответы по вопросам, отправленным перед перезагрузкой */
-    function resumePending() {
-        var items = readItems() || [];
-        var now = Date.now();
-        var changed = false;
-        items.forEach(function (it) {
-            if (it.status !== 'pending' || it.auto !== true) return;
-            var elapsed = now - (it.createdAt || now);
-            if (elapsed >= DELAY) {
-                it.status = 'answered';
-                it.answeredAt = now;
-                changed = true;
-            } else {
-                scheduleAnswer(it.id, DELAY - elapsed, true);
-            }
-        });
-        if (changed) writeItems(items);
-    }
-
-    /* ---------- Отправка вопроса ---------- */
+    /* ---------- Отправка вопроса в Firebase (questions/) ---------- */
     function send() {
         var input = $('qa-input');
         if (!input) return;
         var text = (input.value || '').trim();
+
+        /* Сначала проверяем авторизацию — без входа вопрос не сохраняется */
+        if (!isLoggedIn()) {
+            toast(t('qa.signin.required', null, 'Войдите в профиль, чтобы отправить вопрос'), 'error');
+            renderGate();
+            return;
+        }
 
         if (!text) {
             toast(t('qa.validation.empty', null, 'Напишите вопрос перед отправкой'), 'error');
@@ -270,15 +277,16 @@
         }
         if (text.length > MAX_LEN) text = text.slice(0, MAX_LEN);
 
-        var items = readItems() || [];
+        /* 1. Сразу показываем вопрос локально (офлайн-кэш) */
         var item = {
             id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
             text: text,
             createdAt: Date.now(),
             status: 'pending',
-            answerKey: 'qa.autoAnswer',
-            auto: true
+            answer: '',
+            local: true
         };
+        var items = readItems() || [];
         items.unshift(item);
         writeItems(items);
 
@@ -286,7 +294,37 @@
         updateCounter();
         renderList();
         toast(t('qa.toast.sent', null, 'Вопрос отправлен'), 'success');
-        scheduleAnswer(item.id, DELAY, false);
+
+        /* 2. Пишем в Firebase Realtime Database: questions/ */
+        var FB = window.AmanahFirebase;
+        if (!FB || typeof FB.submitQuestion !== 'function') return;
+
+        FB.submitQuestion(text).then(function (result) {
+            /* Привязываем локальную копию к ключу Firebase; подписка сама
+               подменит её удалённой версией, когда придёт снимок */
+            var current = readItems() || [];
+            var updated = current.map(function (x) {
+                if (x.id !== item.id) return x;
+                x.fbKey = result.key;
+                x.synced = true;
+                return x;
+            });
+            writeItems(updated);
+            renderList();
+        }).catch(function (err) {
+            if (err && (err.code === 'qa/not-authenticated' ||
+                        err.code === 'NO_AUTH_TOKEN' ||
+                        err.code === 'PERMISSION_DENIED')) {
+                var rollback = (readItems() || []).filter(function (x) { return x.id !== item.id; });
+                writeItems(rollback);
+                renderList();
+                toast(t('qa.signin.required', null, 'Войдите в профиль, чтобы отправить вопрос'), 'error');
+                renderGate();
+                return;
+            }
+            console.warn('Q&A: не удалось отправить вопрос в Firebase', err);
+            /* Вопрос остаётся в localStorage — не теряется */
+        });
     }
 
     /* ---------- Доступ: заглушка на qa.html ---------- */
@@ -298,18 +336,53 @@
     }
 
     function renderGate() {
+        var loading = $('qa-loading');
         var gate = $('qa-gate');
         var main = $('qa-main');
+        var signin = $('qa-signin');
         if (!gate || !main) return;
-        var pro = hasPro();
-        gate.hidden = pro;
-        main.hidden = !pro;
-        if (pro) {
-            ensureSeed();
-            resumePending();
-            renderList();
+
+        /* Пока идёт проверка — только индикатор, никаких промежуточных плашек. */
+        if (!accessReady) {
+            if (loading) loading.hidden = false;
+            if (signin) signin.hidden = true;
+            gate.hidden = true;
+            main.hidden = true;
+            return;
         }
+
+        var logged = isLoggedIn();
+        var pro = hasPro();
+
+        /* 1) гость -> «войдите в профиль»;
+           2) вошёл без Премиума -> «Оформите Премиум»;
+           3) вошёл + Премиум -> сразу форма и вопросы, плашка с замком исчезает. */
+        if (loading) loading.hidden = true;
+        if (signin) signin.hidden = logged;
+        gate.hidden = !logged || pro;       // гость и Премиум -> плашка скрыта
+        main.hidden = !logged || !pro;
+
+        renderList();
+        subscribeFirebase();
         updateAriaDir();
+    }
+
+    /* Ждём готовности Auth/Premium, затем показываем ровно одно состояние. */
+    function markAccessReady() {
+        if (accessReady) return;
+        accessReady = true;
+        renderGate();
+    }
+
+    function initAccess() {
+        var FB = window.AmanahFirebase;
+        if (FB && typeof FB.ready === 'function') {
+            FB.ready().then(markAccessReady).catch(markAccessReady);
+        } else {
+            markAccessReady();
+        }
+        /* Страховка: офлайн / медленный SDK — не держим спиннер вечно */
+        setTimeout(markAccessReady, 2500);
     }
 
     /* ---------- Кнопка «Вопрос-Ответ» в профиле ---------- */
@@ -345,9 +418,17 @@
         if (!window.__qaLocked) return;
         var note = $('qa-gate-note');
         if (!note) return;
-        if (hasPro()) return;      // подписка уже есть — сообщение не нужно
+        if (hasPro()) return;
         note.hidden = false;
         toast(t('qa.lockedMsg', null, 'Задавать вопросы могут только премиум-пользователи'), 'error');
+    }
+
+    /* ---------- Прокрутка к «Мои вопросы» по клику на тост ---------- */
+    function scrollToHistory() {
+        var el = $('qa-history');
+        if (!el) return;
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { el.scrollIntoView(); }
     }
 
     /* ---------- Инициализация ---------- */
@@ -373,8 +454,18 @@
         var gateDemo = $('qa-gate-demo');
         if (gateDemo) gateDemo.addEventListener('click', enableDemo);
 
+        var signinBtn = $('qa-signin-btn');
+        if (signinBtn) signinBtn.addEventListener('click', function () {
+            window.location.href = 'profile.html?auth=1';
+        });
+
         renderGate();
+        initAccess();
         updateCounter();
+
+        if (window.location.hash === '#qa-history') {
+            setTimeout(scrollToHistory, 350);
+        }
     }
 
     function bind() {
@@ -391,8 +482,23 @@
             renderEntry();
         });
         document.addEventListener('amanah:authchange', function () {
+            markAccessReady();
             renderGate();
             renderEntry();
+        });
+        document.addEventListener('amanah:qaauthchange', function () {
+            markAccessReady();
+            renderGate();
+            renderEntry();
+            renderList();
+        });
+        document.addEventListener('amanah:qapermission', function () {
+            toast(t('qa.permissionError', null, 'Нет доступа к базе данных. Проверьте авторизацию Firebase.'), 'error');
+            renderGate();
+        });
+        /* Клик по тосту на этой же странице — плавно к «Мои вопросы» */
+        window.addEventListener('hashchange', function () {
+            if (window.location.hash === '#qa-history') scrollToHistory();
         });
     }
 
@@ -408,9 +514,14 @@
         render: renderGate,
         renderList: renderList,
         hasPro: hasPro,
+        isLoggedIn: isLoggedIn,
         enableDemo: enableDemo,
-        items: function () { return readItems() || []; },
-        storeKey: storeKey
+        items: displayItems,
+        storeKey: storeKey,
+        firebaseReady: function () { return firebaseReady; },
+        accessReady: function () { return accessReady; },
+        markAccessReady: markAccessReady,
+        scrollToHistory: scrollToHistory
     };
 
     if (document.readyState === 'loading') {
