@@ -124,7 +124,7 @@
 
     function planLabel(plan) {
         return plan === 'year'
-            ? t('premium.plan2.name', null, '12 месяцев') + ' · ' + t('premium.plan2.price', null, '1799 ₽')
+            ? t('premium.plan2.name', null, '12 месяцев') + ' · ' + t('premium.plan2.price', null, '1490 ₽')
             : t('premium.plan1.name', null, '1 месяц') + ' · ' + t('premium.plan1.price', null, '199 ₽');
     }
 
