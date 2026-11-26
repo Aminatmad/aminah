@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('amanah_theme');
+                if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+                var lang = localStorage.getItem('amanah_lang');
+                if (lang) {
+                    document.documentElement.lang = lang;
+                    document.documentElement.setAttribute('data-lang', lang);
+                    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                }
+            } catch (e) { /* ignore */ }
+        })();
+    </script>
+
+    <title data-i18n="page.adminTitle">AMANAH — Админ-панель</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.yookassa.ru" crossorigin>
+    <link rel="dns-prefetch" href="https://amanah-a7c74-default-rtdb.firebaseio.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <link rel="stylesheet" href="css/admin.css?v=6">
+    <link rel="manifest" href="manifest.webmanifest?v=4">
+    <meta name="theme-color" content="#f5f3ec">
+
+    <link rel="icon" type="image/jpg" href="images/ico-192.jpg">
+    <link rel="apple-touch-icon" href="images/ico-192.jpg">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AMANAH">
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <header class="header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 20px;">
+            <div class="header-qibla" style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div class="compass-icon-mini">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <span style="font-size: 10px; color: var(--gold); font-weight: bold; margin-top: 4px;" data-i18n="admin.headerLabel">АДМИН</span>
+            </div>
+
+            <div class="header-center" onclick="window.location.href='index.html'" style="flex: 2; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;">
+                <div class="logo-img" style="margin-bottom: 5px; width: 50px; height: 50px; background-image: url('images/ico-180.png');"></div>
+                <span class="logo-text" style="font-size: 20px; line-height: 1;">AMANAH</span>
+                <span class="logo-subtext" style="font-size: 8px; margin-top: 2px;" data-i18n="app.tagline">ТВОЯ РЕЛИГИЯ — ТВОЙ АМАНАТ</span>
+            </div>
+
+            <div class="header-prayer" onclick="window.location.href='settings.html'" style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;">
+                <div class="compass-icon-mini">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </div>
+                <span style="font-size: 10px; color: var(--gold); font-weight: bold; margin-top: 4px;" data-i18n="header.settings">НАСТРОЙКИ</span>
+            </div>
+        </header>
+
+        <section id="admin-page" class="page-section active admin-page">
+            <div class="back-btn" onclick="window.location.href='settings.html'">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> <span data-i18n="admin.back">Назад в настройки</span>
+            </div>
+
+            <!-- HERO -->
+            <div class="admin-hero">
+                <div class="admin-hero__emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <span class="admin-hero__eyebrow" data-i18n="admin.hero.eyebrow">AMANAH · ПАНЕЛЬ СПЕЦИАЛИСТА</span>
+                <h1 class="admin-hero__title" data-i18n="admin.title">Админ-панель</h1>
+                <p class="admin-hero__subtitle" data-i18n="admin.subtitle">Все вопросы пользователей и ответы специалистов</p>
+            </div>
+
+            <!-- ПРОВЕРКА ДОСТУПА: показываем ТОЛЬКО индикатор, без промежуточных ошибок -->
+            <div class="admin-loading" id="admin-loading" role="status" aria-live="polite">
+                <div class="admin-loading__spinner" aria-hidden="true"></div>
+                <span class="admin-loading__text" data-i18n="admin.checking">Проверяем доступ к панели…</span>
+            </div>
+
+            <!-- ДОСТУП ЗАПРЕЩЁН (email не в списке админов / гость) -->
+            <div class="admin-denied" id="admin-denied" hidden>
+                <div class="admin-denied__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </div>
+                <h2 data-i18n="admin.denied.title">Доступ запрещен</h2>
+                <p id="admin-denied-text" data-i18n="admin.denied.desc">Ваш email отсутствует в списке администраторов. Войдите в профиль под админским аккаунтом.</p>
+                <button class="admin-denied__btn" id="admin-login-btn" type="button" data-i18n="admin.denied.loginBtn">Войти в профиль</button>
+            </div>
+
+            <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
+            <div id="admin-content" hidden>
+                <div class="admin-toolbar">
+                    <div class="admin-connection" id="admin-connection">
+                        <span class="admin-connection__dot" aria-hidden="true"></span>
+                        <span data-admin-conn-text data-i18n="admin.connection.ok">Подключено к базе данных</span>
+                    </div>
+                    <span class="admin-auth-state" id="admin-auth-state"></span>
+                </div>
+
+                <!-- УПРАВЛЕНИЕ АДМИНИСТРАТОРАМИ — только для главного админа -->
+                <section class="admin-manage" id="admin-manage" hidden>
+                    <div class="admin-manage__head">
+                        <span class="admin-manage__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M19 8h6M22 5v6"/></svg>
+                        </span>
+                        <div class="admin-manage__head-text">
+                            <h2 data-i18n="admin.manage.title">Управление администраторами</h2>
+                            <p data-i18n="admin.manage.desc">Добавляйте и удаляйте администраторов. Главный администратор не удаляется.</p>
+                        </div>
+                        <span class="admin-manage__tag" data-i18n="admin.manage.mainOnly">ГЛАВНЫЙ АДМИН</span>
+                    </div>
+
+                    <div class="admin-manage__form">
+                        <input type="email" id="admin-new-email" class="admin-manage__input"
+                               data-i18n-placeholder="admin.manage.placeholder"
+                               placeholder="Email нового администратора" autocomplete="off">
+                        <button class="admin-manage__add" id="admin-add-btn" type="button" data-i18n="admin.manage.addBtn">Добавить</button>
+                    </div>
+
+                    <h3 class="admin-manage__list-title" data-i18n="admin.manage.listTitle">Текущие администраторы</h3>
+                    <div class="admin-admins" id="admin-admins-list"></div>
+                </section>
+
+                <div class="admin-stats" id="admin-stats"></div>
+
+                <div class="admin-list-head">
+                    <h2 data-i18n="admin.list.title">Все вопросы</h2>
+                </div>
+                <div class="admin-list" id="admin-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="mosque-footer"></div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="nav.home">Главная</span></a>
+        <a href="catalog.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="nav.knowledge">Знания</span></a>
+        <a href="sira.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span data-i18n="nav.sira">Сира</span></a>
+        <a href="dua.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span data-i18n="nav.dua">Дуа</span></a>
+        <a href="profile.html" class="nav-item active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
+    </nav>
+
+    <script defer src="js/translations.js?v=20"></script>
+    <script defer src="js/app.js?v=9"></script>
+    <script defer src="js/firebase-config.js?v=6"></script>
+    <script defer src="js/admin.js?v=7"></script>
+    <script defer src="js/notifications.js?v=4"></script>
+    <script defer src="js/nav-prefetch.js?v=1"></script>
+</body>
+</html>
