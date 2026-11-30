@@ -2367,3 +2367,58 @@ html[data-theme="dark"] .delete-confirm__icon { background: #3a1d1b; color: #ff8
     .privacy-list p { font-size: 13px; }
 }
 
+/* ============================================================
+   ПУТЬ В ИСЛАМЕ · оформление полноценных уроков (заголовки, списки, цитаты)
+   В том же стиле, что остальные разделы: .lesson-content, .translation,
+   .hadith-block, .important-block, .word-of-day.
+   ============================================================ */
+.lesson-content h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.35;
+}
+.lesson-content ul {
+    margin: 0 0 18px;
+    padding-inline-start: 22px;
+}
+.lesson-content li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+}
+.lesson-content li::marker { color: var(--gold); }
+.lesson-content .translation { margin-bottom: 12px; }
+.lesson-content .lesson-lead + h4 { margin-top: 22px; }
+.lesson-content .translation + p[style*="text-align"] { margin-top: -6px; margin-bottom: 18px; }
+.lesson-lead {
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 100%);
+    border-inline-start: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-style: italic;
+    color: var(--text);
+}
+.lesson-lead strong { color: var(--primary); font-style: normal; }
+.lesson-source {
+    text-align: center;
+    font-size: 12px !important;
+    color: var(--muted) !important;
+    margin-top: -6px;
+    margin-bottom: 18px;
+    line-height: 1.5 !important;
+}
+html[data-theme="dark"] .lesson-lead { background: linear-gradient(135deg, #3a3220 0%, var(--surface-2) 100%); }
+html[lang="ar"] .lesson-lead,
+html[lang="ar"] .lesson-source { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[data-theme="dark"] .lesson-content h4 { color: #8fc79f; }
+html[lang="ar"] .lesson-content h4,
+html[lang="ar"] .lesson-content li { font-family: 'Cairo', 'Montserrat', sans-serif; }
+@media (max-width: 560px) {
+    .lesson-content h4 { font-size: 17px; margin-top: 22px; }
+    .lesson-content li { font-size: 14px; }
+}

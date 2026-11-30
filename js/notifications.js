@@ -14,7 +14,7 @@
 
     var ASKED_KEY = 'amanah_push_asked';
     var ENABLED_KEY = 'amanah_notify_enabled'; // вкл/выкл уведомлений ВНУТРИ приложения
-    var SW_URL = './sw.js?v=4';
+    var SW_URL = './sw.js?v=14';
     var swReady = null;
 
     function t(key, fallback) {

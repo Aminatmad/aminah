@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="prophets-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -19,7 +19,7 @@
         })();
     </script>
 
-    <title data-i18n="page.siraTitle">AMANAH — Сира</title>
+    <title data-i18n="page.prophetsTitle">AMANAH — Пророки</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -30,11 +30,11 @@
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=12">
-    <link rel="stylesheet" href="css/sira.css">
+    <link rel="stylesheet" href="css/style.css?v=15">
+    <link rel="stylesheet" href="css/prophets.css?v=6">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=4">
+    <link rel="manifest" href="manifest.webmanifest?v=13">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -47,9 +47,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AMANAH">
 </head>
-<body>
+<body class="prophets-body">
     <div class="container">
-        <!-- ШАПКА -->
+        <!-- ШАПКА (разметка не менялась; sticky задаётся в css/prophets.css) -->
         <header class="header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 20px;">
             <div class="header-qibla" onclick="openQiblaModal()" style="flex: 1; display: flex; flex-direction: column; align-items: center; cursor: pointer;">
                 <div class="compass-icon-mini">
@@ -74,309 +74,137 @@
             </div>
         </header>
 
-
-        <!-- ===================== СИРА · ИНТЕРАКТИВНАЯ КАРТА ===================== -->
-        <section id="sira-page" class="page-section active">
-            <div class="back-btn" onclick="window.location.href='index.html'">
-                <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> <span data-i18n="common.home">На главную</span>
-            </div>
-
-            <div class="sira-head">
-                <div>
-                    <h2 class="section-title" data-i18n="sira.title">Карта Сиры</h2>
-                    <p class="section-subtitle" data-i18n="sira.subtitle">Интерактивный маршрут жизни Пророка ﷺ: 25 остановок от Мекки до Медины.</p>
+        <!-- ===================== ПРОРОКИ · ВЕРТИКАЛЬНАЯ ЛЕНТА ===================== -->
+        <section id="prophets-page" class="page-section active">
+            <div class="prophets-hero">
+                <div class="prophets-hero__emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
                 </div>
-                <div class="sira-progress-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                    <span id="sira-progress-value">Изучено: 0 из 25</span>
+                <span class="prophets-hero__eyebrow" data-i18n="prophets.eyebrow">AMANAH · ПРОРОКИ</span>
+                <h1 data-i18n="prophets.title">История Пророков</h1>
+                <p data-i18n="prophets.subtitle">25 пророков, упомянутых в Коране</p>
+                <span class="prophets-hero__count"><strong>25</strong> <span data-i18n="prophets.markers">пророков на пути</span></span>
+            </div>
+
+            <div class="prophets-feed">
+                <!-- Атмосферный задний план: полумесяц, звёзды, орнаменты, горы, дюны -->
+                <div class="prophets-backdrop" aria-hidden="true">
+                    <div class="prophets-backdrop__pattern"></div>
+                    <div class="prophets-backdrop__stars"></div>
+                    <div class="prophets-backdrop__frame"></div>
+
+                    <svg class="prophets-backdrop__sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin meet">
+                        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M326 34a32 32 0 1 0 0 64 28 28 0 0 1 0-64z"/>
+                            <path d="M312 30a40 40 0 0 0 0 72" opacity=".6"/>
+                            <path d="M306 26a46 46 0 0 0 0 80" opacity=".35"/>
+                            <path d="M48 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+                            <path d="M142 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+                            <path d="M232 58l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+                            <path d="M80 118l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+                            <path d="M300 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+                            <path d="M20 190 C 90 168, 150 206, 220 182 S 340 158, 400 188"/>
+                            <path d="M0 232 C 90 206, 160 244, 250 218 S 350 202, 400 226"/>
+                            <path d="M0 266 C 100 246, 170 280, 260 258 S 350 244, 400 264" opacity=".55"/>
+                        </g>
+                        <g fill="currentColor" stroke="none">
+                            <circle cx="112" cy="86" r="1.7"/><circle cx="188" cy="52" r="1.4"/>
+                            <circle cx="268" cy="112" r="1.6"/><circle cx="356" cy="120" r="1.4"/>
+                            <circle cx="36" cy="150" r="1.5"/><circle cx="164" cy="142" r="1.3"/>
+                            <circle cx="72" cy="72" r="1"/><circle cx="208" cy="98" r="1.1"/>
+                            <circle cx="330" cy="86" r="1"/><circle cx="248" cy="40" r="1.2"/>
+                            <circle cx="128" cy="176" r="1.1"/><circle cx="292" cy="196" r="1"/>
+                            <circle cx="52" cy="212" r="1.2"/><circle cx="372" cy="176" r="1.1"/>
+                            <circle cx="16" cy="96" r="1"/><circle cx="224" cy="158" r="1"/>
+                        </g>
+                    </svg>
+
+                    <svg class="prophets-backdrop__band" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+                        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+                            <path d="M200 24 L246 70 L200 116 L154 70 Z"/>
+                            <path d="M200 48 L222 70 L200 92 L178 70 Z"/>
+                            <path d="M60 70 L92 102 L60 134 L28 102 Z"/>
+                            <path d="M340 70 L372 102 L340 134 L308 102 Z"/>
+                            <path d="M200 150 C 140 150, 120 200, 200 240 C 280 200, 260 150, 200 150 Z"/>
+                            <path d="M40 210 C 100 186, 150 232, 200 210 S 300 186, 360 212"/>
+                            <path d="M0 256 C 80 232, 140 276, 220 250 S 330 232, 400 258"/>
+                            <path d="M24 24 L32 32 L24 40 L16 32 Z"/>
+                            <path d="M376 24 L384 32 L376 40 L368 32 Z"/>
+                            <path d="M24 268 L32 276 L24 284 L16 276 Z"/>
+                            <path d="M376 268 L384 276 L376 284 L368 276 Z"/>
+                            <circle cx="200" cy="70" r="4"/>
+                        </g>
+                    </svg>
+
+                    <svg class="prophets-backdrop__band prophets-backdrop__band--lower" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+                        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+                            <path d="M200 30 L238 68 L200 106 L162 68 Z"/>
+                            <path d="M70 120 C 120 92, 160 140, 200 118 S 280 96, 330 124"/>
+                            <path d="M40 180 L120 96 L200 180 L280 96 L360 180"/>
+                            <path d="M0 232 C 90 208, 150 250, 230 226 S 340 208, 400 234"/>
+                            <path d="M28 44 L36 52 L28 60 L20 52 Z"/>
+                            <path d="M372 44 L380 52 L372 60 L364 52 Z"/>
+                            <path d="M200 122 L208 130 L200 138 L192 130 Z"/>
+                            <circle cx="200" cy="68" r="3.5"/>
+                        </g>
+                    </svg>
+
+                    <!-- Дополнительный ярус гор для ощущения глубины -->
+                    <svg class="prophets-backdrop__hills" viewBox="0 0 400 300" preserveAspectRatio="none">
+                        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+                            <path d="M0 210 L64 132 L112 190 L176 108 L242 196 L306 126 L400 214"/>
+                            <path d="M0 246 C 80 214, 140 258, 210 232 S 320 210, 400 240" opacity=".7"/>
+                            <path d="M0 272 C 100 250, 160 286, 250 262 S 350 248, 400 268" opacity=".5"/>
+                        </g>
+                        <g fill="currentColor" stroke="none" opacity=".55">
+                            <path d="M64 132 L82 158 L46 158 Z"/>
+                            <path d="M176 108 L198 142 L154 142 Z"/>
+                            <path d="M306 126 L328 158 L284 158 Z"/>
+                        </g>
+                    </svg>
+
+                    <svg class="prophets-backdrop__dunes" viewBox="0 0 400 280" preserveAspectRatio="none">
+                        <g fill="currentColor" stroke="none">
+                            <path d="M0 176 C 70 126, 130 196, 200 156 S 330 116, 400 166 L400 280 L0 280 Z" opacity=".55"/>
+                            <path d="M0 214 C 90 180, 160 230, 250 200 S 350 182, 400 210 L400 280 L0 280 Z" opacity=".75"/>
+                            <path d="M0 250 C 100 230, 170 268, 260 246 S 350 236, 400 252 L400 280 L0 280 Z"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="prophets-rail" id="prophets-rail">
+                    <svg class="prophets-line" id="prophets-line" viewBox="0 0 100 3374" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="prophetsGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#d9a72c"/>
+                                <stop offset="48%" stop-color="#2f7d4f"/>
+                                <stop offset="100%" stop-color="#d9a72c"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="prophets-line__glow" id="prophets-line-glow" d=""/>
+                        <path class="prophets-line__main" id="prophets-line-main" d=""/>
+                        <path class="prophets-line__dash" id="prophets-line-dash" d=""/>
+                    </svg>
+                    <div class="prophets-stops" id="prophets-stops"></div>
                 </div>
             </div>
 
-            <div class="sira-map-card" id="sira-map-card">
-                <div class="sira-map-scroll" id="sira-map-scroll">
-                    <div class="sira-map-stage" id="sira-map-stage">
-                        <svg class="sira-map-svg" id="sira-map-svg" viewBox="0 0 1000 640"
-                             preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sira-map-title">
-                            <title id="sira-map-title" data-i18n="sira.map.aria">Интерактивная карта маршрута Сиры</title>
-                            <defs>
-                                <radialGradient id="sira-vignette" cx="50%" cy="45%" r="76%">
-                                    <stop offset="55%" stop-color="#3a2410" stop-opacity="0"/>
-                                    <stop offset="100%" stop-color="#3a2410" stop-opacity="0.30"/>
-                                </radialGradient>
-                            </defs>
-
-                            <!-- Пергамент -->
-                            <rect x="0" y="0" width="1000" height="640" style="fill: var(--parch-1)"/>
-                            <path d="M0 118 C 140 78, 225 168, 352 138 S 560 58, 702 118 S 900 188, 1000 138 L1000 0 L0 0 Z" style="fill: var(--parch-3); opacity:.42"/>
-                            <path d="M0 556 C 160 516, 262 600, 422 558 S 700 498, 862 558 S 982 600, 1000 578 L1000 640 L0 640 Z" style="fill: var(--parch-3); opacity:.48"/>
-                            <ellipse cx="300" cy="330" rx="205" ry="128" style="fill: var(--parch-2); opacity:.55"/>
-                            <ellipse cx="762" cy="382" rx="180" ry="136" style="fill: var(--parch-2); opacity:.42"/>
-
-                            <!-- Картографическая сетка -->
-                            <g class="sira-grid">
-                                <path d="M0 130 H1000 M0 260 H1000 M0 390 H1000 M0 520 H1000"/>
-                                <path d="M160 0 V640 M320 0 V640 M480 0 V640 M640 0 V640 M800 0 V640"/>
-                            </g>
-
-                            <!-- Береговые линии и караванные тропы -->
-                            <path class="sira-coast" d="M0 96 C 120 130, 175 78, 268 104 S 430 176, 520 132 S 690 62, 790 104 S 940 158, 1000 126"/>
-                            <path class="sira-coast" d="M0 596 C 150 566, 240 622, 380 588 S 620 530, 760 584 S 930 620, 1000 592"/>
-                            <path class="sira-trail" d="M 60 300 C 220 250, 300 330, 470 280 S 720 210, 900 300"/>
-                            <path class="sira-trail" d="M 200 600 C 300 470, 420 480, 520 600"/>
-                            <path class="sira-trail" d="M 620 60 C 680 180, 760 180, 820 60"/>
-
-                            <!-- Роза ветров -->
-                            <g transform="translate(905 92)" opacity="0.72">
-                                <circle r="34" fill="none" style="stroke: var(--ink-soft)" stroke-width="1.2"/>
-                                <circle r="24" fill="none" style="stroke: var(--ink-soft)" stroke-width="0.8"/>
-                                <path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7 Z" style="fill: var(--ink-soft); opacity:.65"/>
-                                <path d="M0 -30 L0 30 M-30 0 L30 0" style="stroke: var(--parch-1)" stroke-width="1.2"/>
-                                <text x="0" y="-39" text-anchor="middle" style="fill: var(--ink)" font-size="11" font-weight="700">N</text>
-                            </g>
-
-                            <!-- Картуш: плашка и подпись вписаны в рамку (textLength гарантирует посадку) -->
-                            <g transform="translate(22 20)" opacity="0.9">
-                                <rect class="sira-label-bg" width="238" height="34" rx="8"/>
-                                <text x="14" y="22" class="sira-city-sub" style="fill: var(--ink)" textLength="210" lengthAdjust="spacingAndGlyphs">AMANAH · SEERAH · 25 STOPS</text>
-                            </g>
-
-                            <!-- Маршрут -->
-                            <path class="sira-route-shadow" d="M 90 545 C 150 505, 185 420, 255 445 C 325 470, 330 565, 410 540 C 490 515, 470 395, 550 378 C 625 362, 655 470, 725 448 C 795 426, 765 295, 838 275 C 895 259, 905 195, 952 178"/>
-                            <path id="sira-route-progress" class="sira-route" d="M 90 545 C 150 505, 185 420, 255 445 C 325 470, 330 565, 410 540 C 490 515, 470 395, 550 378 C 625 362, 655 470, 725 448 C 795 426, 765 295, 838 275 C 895 259, 905 195, 952 178" style="stroke: var(--marker-done); stroke-width:5; opacity:.85"/>
-                            <path id="sira-route-path" class="sira-route" d="M 90 545 C 150 505, 185 420, 255 445 C 325 470, 330 565, 410 540 C 490 515, 470 395, 550 378 C 625 362, 655 470, 725 448 C 795 426, 765 295, 838 275 C 895 259, 905 195, 952 178"/>
-                            <path class="sira-route-flow" d="M 90 545 C 150 505, 185 420, 255 445 C 325 470, 330 565, 410 540 C 490 515, 470 395, 550 378 C 625 362, 655 470, 725 448 C 795 426, 765 295, 838 275 C 895 259, 905 195, 952 178"/>
-
-                            <!-- Города -->
-                            <g transform="translate(34 574)">
-                                <rect class="sira-label-bg" width="118" height="34" rx="8"/>
-                                <text x="59" y="23" text-anchor="middle" class="sira-city-label" data-i18n="sira.city.mecca">Мекка</text>
-                            </g>
-                            <g transform="translate(826 112)">
-                                <rect class="sira-label-bg" width="132" height="34" rx="8"/>
-                                <text x="66" y="23" text-anchor="middle" class="sira-city-label" data-i18n="sira.city.medina">Медина</text>
-                            </g>
-
-                            <!-- 25 точек (строятся в js/sira.js по длине пути) -->
-                            <g id="sira-markers"></g>
-
-                            <rect x="0" y="0" width="1000" height="640" fill="url(#sira-vignette)" pointer-events="none"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-            <p class="sira-map-hint" data-i18n="sira.scrollHint">Прокрутите карту, чтобы увидеть весь маршрут →</p>
-
-            <div class="sira-legend">
-                <div class="sira-legend-item"><span class="sira-legend-dot sira-legend-dot--free"></span><span data-i18n="sira.legend.free">Бесплатно</span></div>
-                <div class="sira-legend-item"><span class="sira-legend-dot sira-legend-dot--locked"></span><span data-i18n="sira.legend.locked">Премиум</span></div>
-                <div class="sira-legend-item"><span class="sira-legend-dot sira-legend-dot--done"></span><span data-i18n="sira.legend.done">Изучено</span></div>
-            </div>
+            <p class="prophets-tap-hint" data-i18n="prophets.tapHint">Нажмите на точку, чтобы открыть историю пророка</p>
         </section>
 
-        <!-- Урок больше не всплывает поверх экрана: это адаптивный вид (#sira-lesson-view),
-             который JS монтирует в рамку карты или разворачивает на весь экран телефона. -->
-        <!-- ===================== ВИД УРОКА (адаптивный) ===================== -->
-        <!-- JS монтирует этот блок внутрь #sira-map-card на широком экране (в тех же
-             границах, что и карта) и переносит в <body> как полноэкранный вид на телефоне. -->
-        <div class="sira-lesson-view" id="sira-lesson-view" role="region" aria-label="Урок">
-            <div class="sira-lesson__top">
-                <button class="sira-lesson__back" id="sira-lesson-back" type="button" aria-label="Назад" data-i18n-aria-label="sira.back">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    <span data-i18n="sira.back">Назад</span>
-                </button>
-                <div class="sira-lesson__heading">
-                    <span class="sira-card__kicker"><span data-i18n="sira.event">Событие</span> №<span id="sira-lesson-num">1</span></span>
-                    <h3 class="sira-card__title" id="sira-lesson-title">Событие №1</h3>
-                </div>
+    <!-- ===================== МОДАЛКА ПРОРОКА ===================== -->
+    <div class="modal-overlay prophets-modal" id="prophets-modal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="prophets-modal-title">
+            <div class="prophets-modal__emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
-            <div class="sira-lesson__scroll" id="sira-lesson-scroll">
-                <div class="sira-lesson__content">
-                    <div class="sira-tabs">
-                        <button class="sira-tab" data-mode="watch" type="button" data-i18n="sira.watch">Смотреть</button>
-                        <button class="sira-tab is-active" data-mode="read" type="button" data-i18n="sira.read">Читать</button>
-                    </div>
-
-                    <!-- РЕЖИМ «СМОТРЕТЬ» -->
-                    <div class="sira-panel" id="sira-panel-watch" hidden>
-                        <!-- Глава 1: сюжетная анимация на чистом CSS/JS (силуэты без лиц и черт) -->
-                        <div class="sira-cinema" id="sira-cinema" data-scene="night" data-mood="night" hidden>
-                            <!-- Библиотека силуэтов: только обобщённые формы, без прорисовки лиц -->
-                            <svg class="sira-sprites" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <g id="sp-person">
-                                        <circle cx="0" cy="-38" r="9"/>
-                                        <path d="M -12 -28 Q -15 -22 -14 -12 L -17 34 Q -17 40 -11 40 L 11 40 Q 17 40 17 34 L 14 -12 Q 15 -22 12 -28 Z"/>
-                                    </g>
-                                    <g id="sp-walk">
-                                        <circle cx="2" cy="-38" r="9"/>
-                                        <path d="M -10 -28 Q -13 -22 -12 -12 L -15 30 Q -15 36 -9 36 L 9 36 Q 15 36 15 30 L 12 -12 Q 13 -22 10 -28 Z"/>
-                                        <path d="M 8 30 L 20 46 L 27 46 L 24 40 L 14 26 Z"/>
-                                        <path d="M -10 30 L -18 46 L -11 46 L -6 30 Z"/>
-                                    </g>
-                                    <g id="sp-pray">
-                                        <path d="M -38 12 L 12 -8 Q 20 -11 24 -4 L 28 4 Q 30 9 25 12 L 10 20 L 12 44 L 2 44 L 0 22 L -24 30 L -30 44 L -40 40 Z"/>
-                                        <circle cx="26" cy="-14" r="9"/>
-                                    </g>
-                                    <g id="sp-camel">
-                                        <path d="M -44 6 C -44 -8 -34 -20 -22 -20 C -18 -32 -6 -36 0 -28 C 8 -36 18 -30 20 -18 C 28 -16 34 -8 34 4 L 40 8 L 46 0 C 50 -12 56 -22 62 -20 C 68 -18 66 -8 62 0 L 56 10 L 56 38 L 48 38 L 46 14 L 22 14 L 20 38 L 12 38 L 11 14 L -18 14 L -20 38 L -28 38 L -28 6 C -36 6 -44 6 -44 6 Z"/>
-                                        <path d="M 62 -20 L 69 -23 L 71 -18 L 64 -13 Z"/>
-                                    </g>
-                                    <g id="sp-elephant">
-                                        <path d="M -46 0 C -48 -18 -34 -30 -12 -30 C 10 -30 24 -18 28 -2 L 40 -2 C 48 -2 52 6 52 16 L 52 28 L 44 28 L 44 52 L 34 52 L 34 26 L 18 26 L 18 52 L 8 52 L 8 26 L -20 26 L -20 52 L -30 52 L -30 0 Z"/>
-                                        <path d="M 28 -14 C 42 -16 52 -6 52 8 L 52 18 C 52 30 46 40 48 52 L 40 52 C 38 40 42 30 42 18 L 34 12 Z"/>
-                                        <path d="M 30 -12 C 40 -18 50 -10 48 2 L 38 6 Z"/>
-                                        <path d="M 44 20 L 55 30 L 51 33 L 42 25 Z"/>
-                                    </g>
-                                    <g id="sp-kaaba">
-                                        <path d="M -40 -32 L 40 -32 L 40 40 L -40 40 Z"/>
-                                        <path d="M 40 -32 L 52 -38 L 52 34 L 40 40 Z" opacity=".5"/>
-                                        <rect x="-44" y="-4" width="88" height="9" style="fill:var(--accent,#e8c877)"/>
-                                        <rect x="-6" y="8" width="12" height="32" style="fill:var(--accent,#e8c877);opacity:.85"/>
-                                    </g>
-                                    <g id="sp-bird"><path d="M -18 2 Q -9 -10 0 2 Q 9 -10 18 2"/></g>
-                                    <g id="sp-church">
-                                        <path d="M -48 40 L -48 -6 L -32 -6 L -32 -24 L -24 -34 L -16 -24 L -16 -6 L 16 -6 L 16 -24 L 24 -34 L 32 -24 L 32 -6 L 48 -6 L 48 40 Z"/>
-                                        <path d="M -16 -6 C -16 -28 16 -28 16 -6 Z"/>
-                                    </g>
-                                    <g id="sp-house">
-                                        <path d="M -44 40 L -44 -18 L 44 -18 L 44 40 Z"/>
-                                        <rect x="-47" y="-23" width="94" height="7"/>
-                                        <rect x="-9" y="8" width="18" height="32" style="fill:var(--accent,#f6dca0);opacity:.55"/>
-                                    </g>
-                                    <g id="sp-spear">
-                                        <rect x="-2" y="-50" width="4" height="98"/>
-                                        <path d="M 2 -50 L 24 -44 L 2 -34 Z"/>
-                                    </g>
-                                    <g id="sp-tent"><path d="M -46 34 L 0 -40 L 46 34 Z"/></g>
-                                    <g id="sp-palm">
-                                        <path d="M -3 40 Q -6 4 0 -28 L 4 -28 Q 8 6 5 40 Z"/>
-                                        <path d="M 0 -28 Q -22 -40 -38 -30 Q -20 -32 0 -24 Q 20 -34 38 -28 Q 22 -40 0 -28 Z"/>
-                                    </g>
-                                    <g id="sp-scroll">
-                                        <rect x="-34" y="-30" width="68" height="60" rx="3"/>
-                                        <rect x="-40" y="-36" width="80" height="8" rx="4"/>
-                                        <rect x="-40" y="28" width="80" height="8" rx="4"/>
-                                        <path d="M -22 -14 L 22 -14 M -22 -4 L 22 -4 M -22 6 L 14 6" style="fill:none;stroke:var(--accent,#e8c877);stroke-width:3"/>
-                                    </g>
-                                </defs>
-                            </svg>
-                            <div class="sira-cinema__stage">
-                                <div class="sira-world" id="sira-world">
-                                    <!-- Небо: 6 слоёв с кроссфейдом по настроению -->
-                                    <div class="sira-sky sira-sky--night"></div>
-                                    <div class="sira-sky sira-sky--dawn"></div>
-                                    <div class="sira-sky sira-sky--day"></div>
-                                    <div class="sira-sky sira-sky--dusk"></div>
-                                    <div class="sira-sky sira-sky--golden"></div>
-                                    <div class="sira-sky sira-sky--storm"></div>
-                                    <!-- Светила и атмосфера -->
-                                    <div class="sira-fx sira-fx--stars"></div>
-                                    <div class="sira-fx sira-fx--moon"></div>
-                                    <div class="sira-fx sira-fx--sun"></div>
-                                    <div class="sira-fx sira-fx--rays"></div>
-                                    <div class="sira-fx sira-fx--haze"></div>
-                                    <div class="sira-fx sira-fx--dust"></div>
-                                    <!-- Дюны (два слоя параллакса) -->
-                                    <div class="sira-ground sira-ground--far"></div>
-                                    <div class="sira-ground sira-ground--near"></div>
-                                    <!-- 13 сюжетных сцен строятся в js/sira.js -->
-                                    <div class="sira-scenes" id="sira-scenes"></div>
-                                    <!-- Песок, ветер, камни, вспышка, виньетка поверх сцен -->
-                                    <div class="sira-fx sira-fx--sand"></div>
-                                    <div class="sira-fx sira-fx--wind"></div>
-                                    <div class="sira-fx sira-fx--stones"></div>
-                                    <div class="sira-fx sira-fx--flash"></div>
-                                    <div class="sira-fx sira-fx--grain"></div>
-                                </div>
-
-                                <div class="sira-cinema__hud">
-                                    <span class="sira-cinema__film" id="sira-cinema-film">Кинопрезентация · Год Слона</span>
-                                    <div class="sira-cinema__hud-right">
-                                        <span class="sira-cinema__counter" id="sira-cinema-counter">01 / 09</span>
-                                        <button class="sira-fs-btn" id="sira-fullscreen-btn" type="button" aria-label="На весь экран" data-i18n-aria-label="sira.fullscreen" data-i18n-title="sira.fullscreen" title="На весь экран">
-                                            <svg class="sira-fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-                                            <svg class="sira-fs-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="sira-cinema__caption" id="sira-cinema-caption"></div>
-                                <div class="sira-cinema__progress"><span id="sira-cinema-bar"></span></div>
-                                <div class="sira-cinema__overlay" id="sira-cinema-overlay">
-                                    <button class="sira-cinema__play" id="sira-cinema-play" type="button" aria-label="Play">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </button>
-                                    <span class="sira-cinema__play-label" id="sira-cinema-play-label">Смотреть фильм</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Главы 2–25: аккуратная заглушка видео -->
-                        <div class="sira-video" id="sira-video-stub" hidden>
-                            <button class="sira-play" id="sira-play-btn" type="button" aria-label="Play">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                            <span class="sira-video__note" data-i18n="sira.videoStub">Видео появится позже</span>
-                            <button class="sira-fs-btn sira-fs-btn--stub" id="sira-fullscreen-btn-stub" type="button" aria-label="На весь экран" data-i18n-aria-label="sira.fullscreen" data-i18n-title="sira.fullscreen" title="На весь экран">
-                                <svg class="sira-fs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-                                <svg class="sira-fs-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
-                            </button>
-                        </div>
-
-                        <!-- Слот под аудио-озвучку -->
-                        <div class="sira-audio" id="sira-audio">
-                            <!-- Вставьте src сюда или вызовите window.SiraSetAudio(1, 'audio/sira-01.mp3') -->
-                            <audio id="sira-audio-player" preload="none" data-audio-placeholder=""></audio>
-                            <button class="sira-audio__btn" id="sira-audio-btn" type="button" disabled aria-label="Play">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                            <div class="sira-audio__info">
-                                <span class="sira-audio__title" data-i18n="sira.audio.title">Аудио-озвучка</span>
-                                <span class="sira-audio__note" id="sira-audio-note" data-i18n="sira.audio.soon">Аудиофайл будет добавлен позже</span>
-                                <div class="sira-audio__bar"><span id="sira-audio-progress"></span></div>
-                            </div>
-                            <span class="sira-audio__time" id="sira-audio-time">00:00</span>
-                        </div>
-                    </div>
-
-                    <!-- РЕЖИМ «ЧИТАТЬ» (лонгрид) -->
-                    <div class="sira-panel" id="sira-panel-read">
-                        <article class="sira-read-text" id="sira-read-text"></article>
-                    </div>
-
-                    <button class="sira-studied" id="sira-studied-btn" type="button" data-i18n="sira.studied">Я изучил это</button>
-                    <p class="sira-studied-note" id="sira-studied-note"></p>
-                </div>
-            </div>
+            <span class="prophets-modal__num" id="prophets-modal-num">01 / 25</span>
+            <h3 id="prophets-modal-title">Адам</h3>
+            <p class="prophets-modal__honor" id="prophets-modal-honor">мир ему</p>
+            <p class="prophets-modal__stub" id="prophets-modal-stub">Здесь будет полная история жизни пророка Адам</p>
+            <button class="modal-btn prophets-modal__btn" id="prophets-modal-close" type="button" data-i18n="common.close">Закрыть</button>
         </div>
-
-        <!-- ===================== МОДАЛКА ДОСТУПА ===================== -->
-        <div class="modal-overlay sira-overlay" id="sira-access-modal">
-            <div class="sira-card sira-access-card" role="dialog" aria-modal="true">
-                <div class="sira-card__top">
-                    <button class="sira-card__close" type="button" aria-label="Закрыть">×</button>
-                    <div class="sira-premium-emblem" id="sira-access-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-                    <span class="sira-premium-badge" id="sira-access-badge" data-i18n="sira.premium.badge">PREMIUM</span>
-                    <h3 class="sira-card__title" id="sira-access-title">Откройте всю Сиру</h3>
-                </div>
-                <div class="sira-card__body">
-                    <p class="sira-access-point" id="sira-access-point"></p>
-                    <div id="sira-access-premium">
-                        <p class="sira-premium-desc" data-i18n="sira.premium.desc">Первая остановка доступна бесплатно. Остальные 24 события ждут вас в Премиум-подписке.</p>
-                        <ul class="sira-benefits">
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sira.premium.b1">Все 25 точек маршрута</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sira.premium.b2">Видео и тексты каждого события</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sira.premium.b3">Сохранение прогресса и синхронизация</span></li>
-                        </ul>
-                        <button class="sira-access-cta" id="sira-premium-cta" type="button" data-i18n="sira.premium.cta">Активировать демо-Премиум</button>
-                    </div>
-                    <div id="sira-access-guest" hidden>
-                        <p class="sira-premium-desc" data-i18n="sira.login.desc">Чтобы открыть закрытые точки и сохранять прогресс, войдите в аккаунт.</p>
-                        <button class="sira-access-cta" id="sira-login-cta" type="button" data-i18n="sira.login.cta">Войти в профиль</button>
-                    </div>
-                    <button class="sira-access-later" type="button" data-i18n="sira.premium.later">Позже</button>
-                </div>
-            </div>
-        </div>
+    </div>
 
     <!-- Модалка PRO -->
     <div class="modal-overlay" id="pro-modal">
@@ -507,20 +335,18 @@
         <a href="catalog.html" class="nav-item">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="nav.knowledge">Знания</span>
         </a>
-        <a href="sira.html" class="nav-item active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span data-i18n="nav.sira">Сира</span></a>
+        <a href="sira.html" class="nav-item active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M6 3v18"/><path d="M10 8h7M10 12h7M10 16h5"/></svg><span data-i18n="nav.prophets">Пророки</span></a>
         <a href="dua.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span data-i18n="nav.dua">Дуа</span></a>
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=20"></script>
-    <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
-    <script defer src="js/data.js"></script>
-    <script defer src="js/app.js?v=9"></script>
+    <script defer src="js/translations.js?v=24"></script>
+    <script defer src="js/data.js?v=2"></script>
+    <script defer src="js/app.js?v=11"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/sira-content.js"></script>
-    <script defer src="js/sira.js?v=7"></script>
-    <script defer src="js/notifications.js?v=4"></script>
+    <script defer src="js/prophets.js?v=6"></script>
+    <script defer src="js/notifications.js?v=13"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

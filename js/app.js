@@ -390,6 +390,7 @@ ensureFirebase().catch(() => {});
 
 const sectionOrders = {
     'islam-start-page': [1,2,3,4,5,6,7,8,9,10,11,12,13],
+    'path-page':        [58,59,60,61,62],
     'family-page':      [14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],
     'birth-page':       [41,42,43,44,45,46,47,48,49,50,51,52,53],
     'loss-page':        [54,55,56,57]
@@ -970,7 +971,7 @@ function showPage(pageId) {
     if (pageId === 'knowledge-page') {
         restoreScroll();
     }
-    else if (['islam-start-page', 'family-page', 'birth-page', 'loss-page'].includes(pageId)) {
+    else if (['islam-start-page', 'path-page', 'family-page', 'birth-page', 'loss-page'].includes(pageId)) {
         // скролл восстанавливается в goBackFromLesson
     }
     else {
@@ -1095,6 +1096,7 @@ function renderLessonCards() {
     if (typeof oldLessonsData === 'undefined') return;
     const pageMap = {
         'islam-start-page': 'islam',
+        'path-page': 'path',
         'family-page': 'family',
         'birth-page': 'birth',
         'loss-page': 'loss'

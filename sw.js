@@ -1,5 +1,5 @@
 /* ============================================================
-   AMANAH · Service Worker v4
+   AMANAH · Service Worker v14
    - системные уведомления (в т.ч. в standalone / PWA «на Домой»)
    - обработчик `push` для будущего FCM/VAPID-сервера: когда приложение
      ПОЛНОСТЬЮ закрыто, уведомление придёт именно сюда.
@@ -12,23 +12,26 @@
 (function (self) {
     'use strict';
 
-    var CACHE = 'amanah-shell-v4';
+    var CACHE = 'amanah-shell-v14';
 
     /* Всё, что нужно приложению целиком. Отсутствующие файлы просто
        пропускаются — install не падает из-за одной картинки. */
     var SHELL = [
-        './', './index.html', './catalog.html', './sira.html', './dua.html',
+        './', './index.html', './catalog.html', './sira.html', './seerah.html', './dua.html',
         './profile.html', './settings.html', './qa.html', './admin.html',
         './privacy.html', './edit-profile.html', './rekvizity.html',
         './manifest.webmanifest',
         './css/style.css', './css/premium.css', './css/about.css',
-        './css/qa.css', './css/admin.css', './css/sira.css',
+        './css/qa.css', './css/admin.css', './css/sira.css', './css/prophets.css',
         './js/translations.js', './js/app.js', './js/firebase-config.js',
         './js/data.js', './js/notifications.js', './js/premium.js',
         './js/qa.js', './js/admin.js', './js/qa-notify.js',
         './js/account-modal.js', './js/about.js', './js/admin-access.js',
         './js/payment-config.js', './js/payment.js',
         './js/edit-profile.js', './js/account-delete.js', './js/nav-prefetch.js',
+        './js/prophets.js',
+        './js/lessons-aqeedah.js', './js/lessons-fiqh.js',
+        './js/lessons-sira.js', './js/lessons-content.js',
         './js/dua-app.js', './js/dua-details.js',
         './js/sira.js', './js/sira-content.js',
         './images/ico-192.jpg', './images/ico-180.png', './images/icon-512.jpg'
