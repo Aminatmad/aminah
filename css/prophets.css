@@ -93,6 +93,7 @@ html[data-theme="dark"] .container > .header {
 /* ---------- 3. Лента + фон-карточка ---------- */
 .prophets-feed {
     position: relative;
+    isolation: isolate;   /* собственный контекст наложения: фон не перекроет плашки */
     margin-bottom: 18px;
     padding: 22px 6px 26px;
     border-radius: var(--radius-lg, 24px);
@@ -221,7 +222,7 @@ html[data-theme="dark"] .prophets-backdrop__dunes { opacity: .22; }
 }
 .prophets-rail {
     position: relative;
-    z-index: 1;              /* линия и точки выше бледного backdrop */
+    z-index: 2;              /* лента и точки ВЫШЕ абсолютного backdrop (z-index:0) */
     width: 100%;
     /* высоту и viewBox выставляет js/prophets.js */
 }
@@ -261,13 +262,14 @@ html[data-theme="dark"] .prophets-backdrop__dunes { opacity: .22; }
 .prophets-stops {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 3;              /* плашки выше линии и выше фона */
     pointer-events: none;
 }
 
 /* ---------- 4. Единая плашка пророка (номер + имя + упоминание) ---------- */
 .prophet-stop {
     position: absolute;
+    z-index: 2;              /* явный слой: карточка всегда поверх фонового рисунка */
     padding: 0;
     border: none;
     background: none;
@@ -377,7 +379,7 @@ html[lang="ar"] .prophets-hero h1 { font-family: 'Cairo', 'Montserrat', sans-ser
 .prophet-stop:hover .prophet-plate__num { transform: scale(1.07); }
 
 /* Последняя плашка — печать пророчества */
-.prophet-stop:last-child { z-index: 5; }
+.prophet-stop:last-child { z-index: 6; }
 .prophet-stop:last-child .prophet-plate {
     background: linear-gradient(145deg, var(--surface) 0%, var(--gold-soft) 55%, #dfe9c9 100%) !important;
     border-color: rgba(181, 138, 43, .8);
@@ -452,19 +454,37 @@ html[lang="ar"] .prophets-modal h3 { font-family: 'Cairo', 'Montserrat', sans-se
     .prophets-hero { padding: 22px 16px 24px; margin-bottom: 20px; }
     .prophets-hero h1 { font-size: 22px; }
     .prophets-hero p { font-size: 12.5px; }
+
+    /* Боковой воздух у ленты + гарантия, что overflow:hidden не срежет плашки.
+       Амплитуда изгиба при этом пересчитывается в js/prophets.js по ширине ленты. */
+    .prophets-feed { padding: 18px 8px 26px; }
+
     .prophet-plate {
-        min-width: 212px; max-width: 268px;
-        padding: 12px 13px;
-        gap: 11px;
-        border-radius: 17px;
+        /* На 375px это 230px, на более узких — calc(100vw - 72px).
+           Плашка целиком помещается между краями ленты и не обрезается. */
+        width: min(230px, calc(100vw - 72px));
+        min-width: 0;
+        max-width: 230px;
+        padding: 11px 12px;
+        gap: 10px;
+        border-radius: 16px;
     }
     .prophet-plate__num {
-        width: 36px; height: 36px;
+        flex: 0 0 34px;
+        width: 34px; height: 34px;
         border-radius: 11px; font-size: 14px;
     }
-    .prophet-plate__name { font-size: 15.5px; }
-    .prophet-plate__honor { font-size: 10.5px; }
-    .prophet-plate__arrow { width: 15px; height: 15px; }
+    .prophet-plate__name { font-size: 15px; line-height: 1.3; }
+    .prophet-plate__honor { font-size: 10.5px; line-height: 1.35; }
+    .prophet-plate__arrow { flex: 0 0 15px; width: 15px; height: 15px; }
+}
+
+/* Совсем узкие экраны (320px и меньше) */
+@media (max-width: 340px) {
+    .prophets-feed { padding: 16px 6px 24px; }
+    .prophet-plate { padding: 10px; gap: 8px; }
+    .prophet-plate__name { font-size: 14px; }
+    .prophet-plate__honor { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .prophet-stop { animation: none; }

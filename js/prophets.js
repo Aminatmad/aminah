@@ -39,6 +39,7 @@
     var TOP = 66;        // отступ сверху (px)
     var BOTTOM = 140;    // запас снизу, чтобы карточка Мухаммада ﷺ не обрезалась
     var openIndex = -1;
+    var currentAmp = null;   // последняя рассчитанная амплитуда (для перерисовки при повороте экрана)
 
     function t(key, vars, fallback) {
         if (typeof window.T === 'function') return window.T(key, vars, fallback);
@@ -70,11 +71,30 @@
 
     function pad(n) { return n < 10 ? '0' + n : String(n); }
 
-    /* ---------- Геометрия линии ---------- */
+    /* ---------- Геометрия линии ----------
+       Амплитуда изгиба считается от реальной ширины ленты, а не фиксируется:
+       на узком экране (375px) плашка шириной ~230px не должна выходить за
+       края .prophets-feed (у него overflow:hidden). Берём максимальное
+       отклонение центра от середины, при котором плашка ещё целиком внутри.
+       На широком экране получается те же 26%, что и раньше. */
+    function amplitude() {
+        var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var rail = $('prophets-rail');
+        var w = rail ? rail.getBoundingClientRect().width : vw;
+        if (!w || w < 1) w = vw;
+        var mobile = vw <= 560;
+        var half = mobile ? 115 : 160;   // половина максимальной ширины плашки
+        var margin = 14;                 // запас до края ленты
+        var dev = Math.max(0, w / 2 - half - margin);
+        return Math.max(4, Math.min(26, (dev / w) * 100));
+    }
+
     function points() {
+        var amp = amplitude();
+        currentAmp = amp;
         return PROPHETS.map(function (p, i) {
             /* плавная синусоида: извилистая, но без резких переломов */
-            return { x: 50 + 26 * Math.sin(i * 0.72 + 0.35), y: TOP + i * STEP };
+            return { x: 50 + amp * Math.sin(i * 0.72 + 0.35), y: TOP + i * STEP };
         });
     }
 
@@ -230,6 +250,18 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') close();
         });
+        /* При повороте телефона / изменении ширины пересчитываем амплитуду,
+           чтобы плашки снова оставались внутри ленты. */
+        var resizePending = false;
+        window.addEventListener('resize', function () {
+            if (resizePending) return;
+            resizePending = true;
+            window.requestAnimationFrame(function () {
+                resizePending = false;
+                var a = amplitude();
+                if (currentAmp === null || Math.abs(a - currentAmp) > 0.4) render();
+            });
+        }, { passive: true });
         document.addEventListener('amanah:languagechange', render);
     }
 

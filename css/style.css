@@ -586,33 +586,81 @@ html[dir="rtl"] .dua-content {
     line-height: 1.65;
 }
 
+/* ===== СЛОВО ДНЯ =====
+   Селекторы с .lesson-content нужны, чтобы перебить более позднее
+   правило `.lesson-content h4` (строка ~2375): без него заголовок
+   получал цвет var(--primary) — тот же, что и фон блока, и «Слово дня»
+   сливалось с фоном в светлой теме. */
+.lesson-content .word-of-day,
 .word-of-day {
-    background: linear-gradient(135deg, #1f5138 0%, #163d2a 100%);
-    color: #f2f7ef;
-    padding: 20px 22px;
+    background: linear-gradient(135deg, #256b47 0%, #17432e 100%);
+    color: #ffffff;
+    padding: 18px 20px;
     border-radius: var(--radius-md);
+    border: 1px solid rgba(240, 215, 155, 0.38);
+    border-inline-start: 4px solid #f0d79b;
     margin: 26px 0;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 6px 18px rgba(16, 50, 34, 0.18);
+    opacity: 1;
+    filter: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
+html[data-theme="dark"] .lesson-content .word-of-day,
 html[data-theme="dark"] .word-of-day {
-    background: linear-gradient(135deg, #244633 0%, #1b3325 100%);
+    background: linear-gradient(135deg, #2f6547 0%, #1d3b2a 100%);
+    border-color: rgba(240, 215, 155, 0.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+    opacity: 1;
+    filter: none;
 }
 
+.lesson-content .word-of-day h4,
 .word-of-day h4 {
-    color: #e8c877;
-    margin-bottom: 10px;
+    color: #ffe9ad;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    border-bottom: none;
     font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    opacity: 1;
+    filter: none;
 }
 
+/* Перебивает html[data-theme="dark"] .lesson-content h4 { color:#8fc79f } */
+html[data-theme="dark"] .lesson-content .word-of-day h4,
+html[data-theme="dark"] .word-of-day h4 {
+    color: #ffe9ad;
+    opacity: 1;
+}
+
+.lesson-content .word-of-day p,
 .word-of-day p {
-    margin-bottom: 5px;
-    font-size: 14.5px;
-    color: #e9f1e5;
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f6fbf3;
+    opacity: 1;
+    filter: none;
 }
 
+.lesson-content .word-of-day p:last-child { margin-bottom: 0; }
+
+.lesson-content .word-of-day strong,
 .word-of-day strong {
-    color: #f0d79b !important;
+    color: #ffe9ad !important;
+    font-weight: 700;
+    opacity: 1;
+    filter: none;
+}
+
+@media (max-width: 560px) {
+    .lesson-content .word-of-day h4, .word-of-day h4 { font-size: 16px; }
+    .lesson-content .word-of-day p, .word-of-day p { font-size: 14.5px; }
 }
 
 .important-block {
