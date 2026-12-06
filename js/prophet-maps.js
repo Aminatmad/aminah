@@ -87,11 +87,12 @@
         },
         salih: {
             name: C('Салих', 'Salih', 'صالح'), honor: HONOR,
-            /* 8 глав: добавлена сцена требования знамения */
+            /* 9 глав: добавлена сцена требования знамения */
             chapters: [
                 C('Салих послан к самудитам', 'Salih is sent to Thamud', 'إرسال صالح إلى ثمود'),
                 C('Призыв к единобожию', 'The call to monotheism', 'الدعوة إلى التوحيد'),
                 C('Требование знамения', 'They demand a sign', 'طلب الآية'),
+                C("Что попросили у скалы", "What They Asked of the Rock", "ما طلبوه من الصخرة"),
                 C('Верблюдица как знамение', 'The she-camel as a sign', 'الناقة آيةً'),
                 C('Запрет трогать верблюдицу', 'The command not to harm her', 'النهي عن مسّ الناقة'),
                 C('Убийство верблюдицы', 'The she-camel is killed', 'عقر الناقة'),
@@ -382,25 +383,27 @@
         },
         zakariya: {
             name: C('Закария', 'Zechariah', 'زكريا'), honor: HONOR,
-            /* 6 глав */
+            /* 7 глав */
             chapters: [
                 C('Мольба о потомке', 'Prayer for a child', 'الدعاء بالذرية'),
                 C('Попечение о Марьям', 'Caring for Maryam', 'كفالة مريم'),
                 C('Радостная весть о сыне', 'Good news of a son', 'البشارة بالولد'),
                 C('Знамение молчания', 'The sign of silence', 'آية الصمت'),
                 C('Ответ на мольбу', 'The prayer is answered', 'إجابة الدعاء'),
+                C("Кончина Закарии", "The Passing of Zakariya", "وفاة زكريا"),
                 C('Праведность Закарии', 'The righteousness of Zakariya', 'صلاح زكريا')
             ]
         },
         yahya: {
             name: C('Яхья', 'John', 'يحيى'), honor: HONOR,
-            /* 6 глав */
+            /* 7 глав */
             chapters: [
                 C('Весть о рождении', 'Good news of his birth', 'البشارة بمولده'),
                 C('Имя, данное Аллахом', 'A name given by Allah', 'اسمٌ من عند الله'),
                 C('Писание и мудрость в детстве', 'Scripture and wisdom in childhood', 'الكتاب والحكم صبيّاً'),
                 C('Милость и чистота', 'Mercy and purity', 'الرحمة والزكاة'),
                 C('Почтение к родителям', 'Kindness to his parents', 'البرّ بالوالدين'),
+                C("Мученическая кончина", "A Martyr's Death", "الاستشهاد"),
                 C('Мир в день рождения и воскрешения', 'Peace on the day of birth and resurrection', 'السلام يوم الولادة والبعث')
             ]
         },
@@ -417,9 +420,10 @@
         },
         isa: {
             name: C('Иса', 'Jesus', 'عيسى'), honor: HONOR,
-            /* 11 глав */
+            /* 12 глав */
             chapters: [
                 C('Радостная весть Марьям', 'Good news to Maryam', 'البشارة لمريم'),
+                C("Марьям в михрабе", "Maryam in the Mihrab", "مريم في المحراب"),
                 C('Рождение без отца', 'Born without a father', 'المولد بلا أب'),
                 C('Речь в колыбели', 'Speaking in the cradle', 'الكلام في المهد'),
                 C('Писание и мудрость', 'Scripture and wisdom', 'الكتاب والحكمة'),

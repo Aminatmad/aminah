@@ -30,11 +30,11 @@
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=18">
-    <link rel="stylesheet" href="css/sira.css">
+    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/sira.css?v=2">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=43">
+    <link rel="manifest" href="manifest.webmanifest?v=52">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -92,6 +92,7 @@
                 </div>
             </div>
 
+            <div class="sira-layout">
             <div class="sira-map-card" id="sira-map-card">
                 <div class="sira-map-scroll" id="sira-map-scroll">
                     <div class="sira-map-stage" id="sira-map-stage">
@@ -164,6 +165,19 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Аккуратное оглавление книги: на широком экране — колонка рядом
+                 с картой, на мобильном — компактный список под картой. -->
+            <aside class="sira-toc" id="sira-toc" role="navigation" aria-label="Оглавление">
+                <div class="sira-toc__head">
+                    <span class="sira-toc__kicker" data-i18n="sira.toc.kicker">Единая книга</span>
+                    <h3 class="sira-toc__title" data-i18n="sira.toc">Оглавление · 25 глав</h3>
+                    <span class="sira-toc__progress" id="sira-toc-progress"></span>
+                </div>
+                <ol class="sira-toc__list" id="sira-toc-list"></ol>
+            </aside>
+            </div>
+
             <p class="sira-map-hint" data-i18n="sira.scrollHint">Прокрутите карту, чтобы увидеть весь маршрут →</p>
 
             <div class="sira-legend">
@@ -343,7 +357,10 @@
                         <article class="sira-read-text" id="sira-read-text"></article>
                     </div>
 
-                    <button class="sira-studied" id="sira-studied-btn" type="button" data-i18n="sira.studied">Я изучил это</button>
+                    <nav class="sira-nav" aria-label="Навигация по главам">
+                        <button class="sira-nav__btn sira-nav__btn--prev" id="sira-prev-btn" type="button" data-i18n="sira.prev">← Назад</button>
+                        <button class="sira-nav__btn sira-nav__btn--next" id="sira-next-btn" type="button" data-i18n="sira.next">Далее →</button>
+                    </nav>
                     <p class="sira-studied-note" id="sira-studied-note"></p>
                 </div>
             </div>
@@ -512,15 +529,16 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=31"></script>
+    <script defer src="js/translations.js?v=32"></script>
     <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
-    <script defer src="js/data.js?v=4"></script>
-    <script defer src="js/app.js?v=11"></script>
+    <script defer src="js/data.js?v=6"></script>
+    <script defer src="js/app.js?v=12"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/sira-content.js?v=2"></script>
-    <script defer src="js/sira.js?v=7"></script>
-    <script defer src="js/notifications.js?v=43"></script>
+    <script defer src="js/sira-content.js?v=5"></script>
+    <script defer src="js/sira.js?v=12"></script>
+    <script defer src="js/notifications.js?v=52"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
+    </div>
 </body>
 </html>

@@ -848,15 +848,19 @@ function openBook(id, silent = false) {
 
         // Замок показываем ТОЛЬКО если урок Pro и Pro не куплен (п.4)
         const statusIcon = isLocked ? '🔒' : (isDone ? '✓' : '▶');
+        // Сам замок тоже кликабелен: нажатие ведёт на экран покупки Премиума
+        const lockClick = isLocked
+            ? ` onclick="event.stopPropagation(); showProModal('book', ${id}, '${lesson.id}')"`
+            : '';
 
         lessonsHtml += `
-            <div class="lesson-item" ${action}>
+            <div class="lesson-item ${isLocked ? 'lesson-item--locked' : ''}" ${action}>
                 <div class="lesson-item-info">
                     <h4>${index + 1}. ${L(lesson.title)}</h4>
                     <p>${L(lesson.desc)}</p>
                     ${lesson.isPro ? '<span class="lesson-badge badge-pro">PRO</span>' : '<span class="lesson-badge badge-free">FREE</span>'}
                 </div>
-                <div class="lesson-status ${isDone ? 'done' : ''}">
+                <div class="lesson-status ${isDone ? 'done' : ''} ${isLocked ? 'lesson-status--locked' : ''}" ${lockClick} title="${isLocked ? T('pro.title') : ''}">
                     ${statusIcon}
                 </div>
             </div>

@@ -87,14 +87,22 @@
         return typeof window.isPro === 'function' && window.isPro();
     }
 
+    /* Прогресс из профиля + отметки текущей сессии: у гостя зелёный
+       кружочек загорается сразу, даже без сохранения в облако. */
+    var localDone = [];
     function getDone() {
+        var out = [];
         try {
-            if (typeof window.getProgress !== 'function') return [];
-            var p = window.getProgress();
-            var entry = p && p[STORE_KEY];
-            if (!entry || !Array.isArray(entry.done)) return [];
-            return entry.done.map(String);
-        } catch (e) { return []; }
+            if (typeof window.getProgress === 'function') {
+                var p = window.getProgress();
+                var entry = p && p[STORE_KEY];
+                if (entry && Array.isArray(entry.done)) out = entry.done.map(String);
+            }
+        } catch (e) { out = []; }
+        localDone.forEach(function (d) {
+            if (out.indexOf(String(d)) === -1) out.push(String(d));
+        });
+        return out;
     }
 
     function svg(tag, attrs) {
@@ -107,6 +115,112 @@
     function isNarrow() { return window.innerWidth <= NARROW_MAX; }
     function lessonView() { return document.getElementById('sira-lesson-view'); }
     function mapCard() { return document.getElementById('sira-map-card'); }
+
+    /* ---------- Названия глав прямо на карте (как оглавление) ----------
+       Путь петляет, поэтому позиция подбирается адаптивно: из 12 кандидатов
+       берётся та, что не задевает линию маршрута, уже поставленные плашки
+       и границы карты. */
+    var LABEL_W = 158;
+    function wrapLabel(text, max) {
+        var words = String(text).split(/\s+/), lines = [], cur = '';
+        words.forEach(function (w) {
+            var next = cur ? cur + ' ' + w : w;
+            if (next.length > max && cur) { lines.push(cur); cur = w; }
+            else cur = next;
+        });
+        if (cur) lines.push(cur);
+        if (lines.length > 2) {
+            var rest = lines.slice(1).join(' ');
+            lines = [lines[0], rest.slice(0, max - 1) + '…'];
+        }
+        return lines.length ? lines : [''];
+    }
+
+    function rectsHit(A, B, pad) {
+        pad = pad || 0;
+        return Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) > pad &&
+               Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y) > pad;
+    }
+    function segHitsRect(a, b, R) {
+        for (var k = 0; k <= 24; k++) {
+            var t = k / 24, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+            if (x >= R.x - 2 && x <= R.x + R.w + 2 && y >= R.y - 2 && y <= R.y + R.h + 2) return true;
+        }
+        return false;
+    }
+
+    function buildChapterLabel(i, r, pts, placed) {
+        var rtl = lang() === 'ar';
+        var lines = wrapLabel(pointName(i), rtl ? 24 : 19);
+        var lineH = 12.5, padY = 7;
+        var H = Math.round(padY * 2 + lines.length * lineH);
+        var gap = r + 10;
+        var p = pts[i];
+
+        var candidates = [];
+        [0, 1, 2, 3].forEach(function (slot) {
+            [0, 40, 80, 120, 160, 200].forEach(function (lift) {
+                [gap, gap + 16, gap + 32].forEach(function (off, gi) {
+                    var above = (slot === 0 || slot === 2);
+                    [true, false].forEach(function (side) {
+                        var rectX = side ? off : -(off + LABEL_W);
+                        var rectY = above ? -(off + H + lift) : (off + lift);
+                        candidates.push({ x: rectX, y: rectY, side: side, above: above, lift: lift, gi: gi });
+                    });
+                });
+            });
+        });
+
+        var best = null, bestScore = Infinity;
+        candidates.forEach(function (c) {
+            var R = { x: p.x + c.x, y: p.y + c.y, w: LABEL_W, h: H };
+            if (R.x < 8 || R.y < 8 || R.x + R.w > 948 || R.y + R.h > 632) return;
+            var score = 0;
+            placed.forEach(function (Q) {
+                if (rectsHit(R, Q, 4)) score += 10000;
+            });
+            for (var j = 0; j < pts.length - 1; j++) {
+                if (segHitsRect(pts[j], pts[j + 1], R)) { score += 6000; break; }
+            }
+            /* Штраф за близость к правому краю и за дальний отступ */
+            score += Math.max(0, R.x + R.w - 860) * 0.6;
+            score += c.lift * 0.4 + c.gi * 6 + (c.above ? 0 : 12);
+            if (score < bestScore) { bestScore = score; best = c; }
+        });
+        if (!best) best = candidates[0];
+        var chosen = { x: p.x + best.x, y: p.y + best.y, w: LABEL_W, h: H };
+        placed.push(chosen);
+
+        var rectX = best.x, rectY = best.y;
+        var g = svg('g', { 'class': 'sira-chapter-label', 'data-index': i });
+        g.appendChild(svg('rect', {
+            'class': 'sira-chapter-label__bg',
+            x: rectX.toFixed(1), y: rectY.toFixed(1),
+            width: LABEL_W, height: H, rx: 6
+        }));
+
+        var num = svg('text', {
+            'class': 'sira-chapter-label__num',
+            x: (rtl ? rectX + LABEL_W - 8 : rectX + 8).toFixed(1),
+            y: (rectY + padY + 9).toFixed(1),
+            'text-anchor': rtl ? 'end' : 'start'
+        });
+        num.textContent = pad(i + 1) + ' ·';
+        g.appendChild(num);
+
+        lines.forEach(function (line, k) {
+            var t = svg('text', {
+                'class': 'sira-chapter-label__text',
+                x: (rtl ? rectX + LABEL_W - 30 : rectX + 30).toFixed(1),
+                y: (rectY + padY + 9 + k * lineH).toFixed(1),
+                'text-anchor': rtl ? 'end' : 'start'
+            });
+            if (rtl) t.setAttribute('direction', 'rtl');
+            t.textContent = line;
+            g.appendChild(t);
+        });
+        return g;
+    }
 
     /* ---------- Построение маркеров по длине пути ---------- */
     function buildMarkers() {
@@ -124,8 +238,17 @@
         var r = Math.max(8, Math.min(13, step * 0.29));
         layer.textContent = '';
 
+        /* Точки маршрута нужны и для маркеров, и для расстановки подписей */
+        var pts = [];
+        for (var j = 0; j < TOTAL; j++) pts.push(path.getPointAtLength(step * j));
+        /* Подписи городов уже занимают место на карте — не налезаем на них */
+        var placed = [
+            { x: 30, y: 568, w: 128, h: 44 },
+            { x: 820, y: 106, w: 142, h: 44 }
+        ];
+
         for (var i = 0; i < TOTAL; i++) {
-            var p = path.getPointAtLength(step * i);
+            var p = pts[i];
             var isDone = done.indexOf(String(i)) !== -1;
             var state = isDone ? 'done'
                 : (i === 0 ? 'free' : (hasPro() ? 'unlocked' : 'locked'));
@@ -164,6 +287,8 @@
             }
 
             outer.appendChild(g);
+            /* Названия глав вынесены в аккуратное оглавление рядом с картой:
+               так плашки не наезжают на линию и не ломают мобильную вёрстку. */
             layer.appendChild(outer);
         }
 
@@ -177,7 +302,57 @@
         }
     }
 
-    /* ---------- Отрисовка подписей (в т.ч. при смене языка) ---------- */
+    /* ---------- Аккуратное оглавление (указатель 25 глав) ---------- */
+    function renderToc() {
+        var list = document.getElementById('sira-toc-list');
+        if (!list) return;
+        var done = getDone();
+        list.textContent = '';
+        for (var i = 0; i < TOTAL; i++) {
+            var li = document.createElement('li');
+            li.className = 'sira-toc__item' +
+                (done.indexOf(String(i)) !== -1 ? ' is-done' : '') +
+                (i === activeIndex ? ' is-active' : '');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'sira-toc__btn';
+            b.setAttribute('data-index', String(i));
+            var num = document.createElement('span');
+            num.className = 'sira-toc__num';
+            num.textContent = pad(i + 1);
+            var txt = document.createElement('span');
+            txt.className = 'sira-toc__text';
+            txt.textContent = pointName(i);
+            var dot = document.createElement('span');
+            dot.className = 'sira-toc__dot';
+            b.appendChild(num); b.appendChild(txt); b.appendChild(dot);
+            li.appendChild(b); list.appendChild(li);
+        }
+        var pr = document.getElementById('sira-toc-progress');
+        if (pr) pr.textContent = t('sira.progress', { done: done.length }, 'Изучено: ' + done.length + ' из 25');
+    }
+
+    /* Подпись у связки «Что дальше» — локализованная, через data-label */
+    function applyBridgeLabel() {
+        var bridges = document.querySelectorAll('#sira-read-text .sira-bridge');
+        Array.prototype.forEach.call(bridges, function (el) {
+            el.setAttribute('data-label', t('sira.bridge.label', null, 'Что дальше'));
+        });
+    }
+
+    /* Две кнопки внизу главы вместо «Я изучил это» */
+    function updateNav() {
+        var prev = document.getElementById('sira-prev-btn');
+        var next = document.getElementById('sira-next-btn');
+        if (prev) {
+            prev.disabled = activeIndex <= 0;
+            prev.textContent = t('sira.prev', null, '← Назад');
+        }
+        if (next) next.textContent = t('sira.next', null, 'Далее →');
+        renderToc();
+    }
+
+    /* ---------- Отрисовка карты, оглавления и урока (в т.ч. при смене языка) ---------- */
     function render() {
         buildMarkers();
         var doneCount = getDone().length;
@@ -189,13 +364,8 @@
         var num = document.getElementById('sira-lesson-num');
         if (num) num.textContent = String(activeIndex + 1);
         var readText = document.getElementById('sira-read-text');
-        if (readText) readText.innerHTML = readHtml(activeIndex);
-        var btn = document.getElementById('sira-studied-btn');
-        if (btn) {
-            var done = getDone().indexOf(String(activeIndex)) !== -1;
-            btn.classList.toggle('is-done', done);
-            btn.textContent = done ? t('sira.doneBadge', null, 'Изучено') : t('sira.studied', null, 'Я изучил это');
-        }
+        if (readText) { readText.innerHTML = readHtml(activeIndex); applyBridgeLabel(); }
+        updateNav();
 
         var accessTitle = document.getElementById('sira-access-title');
         if (accessTitle) {
@@ -333,14 +503,9 @@
         var title = document.getElementById('sira-lesson-title');
         if (title) title.textContent = pad(i + 1) + ' · ' + pointName(i);
         var readText = document.getElementById('sira-read-text');
-        if (readText) readText.innerHTML = readHtml(i);
+        if (readText) { readText.innerHTML = readHtml(i); applyBridgeLabel(); }
 
-        var done = getDone().indexOf(String(i)) !== -1;
-        var btn = document.getElementById('sira-studied-btn');
-        if (btn) {
-            btn.classList.toggle('is-done', done);
-            btn.textContent = done ? t('sira.doneBadge', null, 'Изучено') : t('sira.studied', null, 'Я изучил это');
-        }
+        updateNav();
         var note = document.getElementById('sira-studied-note');
         if (note) note.textContent = isGuest() ? t('sira.guestSave', null, '') : '';
 
@@ -363,22 +528,35 @@
         }
     }
 
-    function markStudied() {
-        if (isGuest()) {
-            if (typeof window.showToast === 'function') {
-                window.showToast(t('sira.guestSave', null, 'Войдите, чтобы сохранить прогресс'), 'error');
-            }
+    /* «Далее →» автоматически отмечает текущую главу изученной —
+       точка на карте и строка оглавления загораются зелёным. */
+    function markCurrentDone(i) {
+        if (localDone.indexOf(String(i)) === -1) localDone.push(String(i));
+        /* recordProgress сам проверит авторизацию и добавит id к списку,
+           не перезаписывая уже изученные главы. */
+        if (typeof window.recordProgress === 'function') {
+            window.recordProgress(STORE_KEY, [i], i);
+        }
+    }
+
+    function goNext() {
+        markCurrentDone(activeIndex);
+        render();
+        if (activeIndex >= TOTAL - 1) {
             closeAll();
+            if (typeof window.showToast === 'function') {
+                window.showToast(t('sira.bookDone', null, 'Книга завершена'), 'success');
+            }
             return;
         }
-        if (typeof window.recordProgress === 'function') {
-            window.recordProgress(STORE_KEY, [activeIndex], activeIndex);
-        }
-        closeAll();
-        render();
-        if (typeof window.showToast === 'function') {
-            window.showToast(t('sira.doneBadge', null, 'Изучено'), 'success');
-        }
+        /* Внутри уже открытой книги идём без повторной проверки доступа —
+           как единая книга, без возврата к общему списку. */
+        openLessonFlow(activeIndex + 1);
+    }
+
+    function goPrev() {
+        if (activeIndex <= 0) { closeAll(); return; }
+        openLessonFlow(activeIndex - 1);
     }
 
     /* ============================================================
@@ -1090,8 +1268,17 @@
         var back = document.getElementById('sira-lesson-back');
         if (back) back.addEventListener('click', closeAll);
 
-        var studied = document.getElementById('sira-studied-btn');
-        if (studied) studied.addEventListener('click', markStudied);
+        var prevBtn = document.getElementById('sira-prev-btn');
+        if (prevBtn) prevBtn.addEventListener('click', goPrev);
+        var nextBtn = document.getElementById('sira-next-btn');
+        if (nextBtn) nextBtn.addEventListener('click', goNext);
+
+        var tocList = document.getElementById('sira-toc-list');
+        if (tocList) tocList.addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('.sira-toc__btn') : null;
+            if (!b) return;
+            openPoint(Number(b.getAttribute('data-index')));
+        });
 
         var cinemaPlay = document.getElementById('sira-cinema-play');
         if (cinemaPlay) cinemaPlay.addEventListener('click', playCinema);
@@ -1154,6 +1341,8 @@
         render: render,
         openPoint: openPoint,
         closeAll: closeAll,
+        goNext: goNext,
+        goPrev: goPrev,
         playCinema: playCinema,
         setAudio: function (n, url) {
             return window.SiraSetAudio ? window.SiraSetAudio(n, url) : false;

@@ -50,6 +50,128 @@ html[data-theme="dark"] #sira-page {
     overflow: hidden;
 }
 
+/* ===== АККУРАТНОЕ ОГЛАВЛЕНИЕ (указатель 25 глав) =====
+   На широком экране — колонка рядом с картой, на мобильном — список под ней.
+   Обычный поток вместо 25 абсолютных SVG-плашек: ничего не наезжает. */
+.sira-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+@media (min-width: 1200px) {
+    .sira-layout { grid-template-columns: minmax(0, 1fr) 306px; }
+}
+
+.sira-toc {
+    border-radius: 18px;
+    padding: 16px 12px 12px;
+    background: linear-gradient(160deg, var(--parch-1), var(--parch-2));
+    border: 1px solid var(--parch-edge);
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.sira-toc__head {
+    padding: 0 8px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(122, 92, 45, 0.28);
+}
+.sira-toc__kicker {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--ink-soft);
+}
+.sira-toc__title {
+    margin: 5px 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    font-family: 'Montserrat', 'Cairo', sans-serif;
+}
+.sira-toc__progress { display: block; font-size: 11.5px; color: var(--ink-soft); }
+
+.sira-toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 560px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--parch-edge) transparent;
+}
+.sira-toc__item { margin: 0; }
+.sira-toc__btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+.sira-toc__btn:hover { background: rgba(122, 92, 45, 0.10); transform: translateX(2px); }
+.sira-toc__num {
+    flex: 0 0 26px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #8a5a1f;
+    font-variant-numeric: tabular-nums;
+}
+.sira-toc__text { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+.sira-toc__dot {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--parch-edge);
+    background: transparent;
+}
+.sira-toc__item.is-done .sira-toc__dot {
+    background: var(--marker-done);
+    border-color: var(--marker-done);
+    box-shadow: 0 0 0 3px rgba(47, 125, 79, 0.16);
+}
+.sira-toc__item.is-done .sira-toc__text { color: var(--marker-done); }
+.sira-toc__item.is-active .sira-toc__btn {
+    background: rgba(122, 92, 45, 0.16);
+    box-shadow: inset 3px 0 0 #8a5a1f;
+}
+html[data-theme="dark"] .sira-toc__num { color: #d9b45a; }
+html[data-theme="dark"] .sira-toc__btn:hover { background: rgba(255, 255, 255, 0.07); }
+html[data-theme="dark"] .sira-toc__item.is-active .sira-toc__btn { background: rgba(255, 255, 255, 0.09); box-shadow: inset 3px 0 0 #d9b45a; }
+html[dir="rtl"] .sira-toc__btn { text-align: right; }
+html[dir="rtl"] .sira-toc__btn:hover { transform: translateX(-2px); }
+html[dir="rtl"] .sira-toc__title,
+html[dir="rtl"] .sira-toc__kicker { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[dir="rtl"] .sira-toc__item.is-active .sira-toc__btn { box-shadow: inset -3px 0 0 #8a5a1f; }
+
+@media (max-width: 1199px) {
+    .sira-toc__list {
+        max-height: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 10px;
+    }
+}
+@media (max-width: 620px) {
+    .sira-toc { padding: 14px 10px 10px; }
+    .sira-toc__list {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: 320px;
+        overflow-y: auto;
+    }
+}
+
 /* Внутренняя рамка «гравюры» */
 .sira-map-card::before {
     content: '';
@@ -164,6 +286,33 @@ html[data-theme="dark"] .sira-route-flow { stroke: rgba(255, 240, 200, 0.55); }
 }
 
 .sira-label-bg { fill: var(--label-bg); stroke: var(--parch-edge); stroke-width: 0.8; }
+
+/* ===== НАЗВАНИЯ ГЛАВ НА КАРТЕ (оглавление у каждой точки) ===== */
+.sira-chapter-label { pointer-events: none; }
+.sira-chapter-label__bg {
+    fill: var(--label-bg);
+    stroke: var(--parch-edge);
+    stroke-width: 0.8;
+    opacity: 0.97;
+}
+.sira-chapter-label__num,
+.sira-chapter-label__text {
+    fill: var(--ink);
+    font-family: 'Montserrat', 'Cairo', sans-serif;
+    font-size: 10.5px;
+}
+.sira-chapter-label__num {
+    font-weight: 800;
+    fill: var(--gold, #8a5a1f);
+}
+.sira-chapter-label__text { font-weight: 600; }
+html[dir="rtl"] .sira-chapter-label__num,
+html[dir="rtl"] .sira-chapter-label__text { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[data-theme="dark"] .sira-chapter-label__bg { opacity: 0.95; }
+@media (max-width: 768px) {
+    .sira-chapter-label__num,
+    .sira-chapter-label__text { font-size: 11.5px; }
+}
 
 /* ===== МАРКЕРЫ ===== */
 .sira-marker {
@@ -611,6 +760,73 @@ html[data-theme="dark"] .sira-card__top { color: #eaf5e8; }
     text-align: center;
     overflow-wrap: break-word;
 }
+
+/* ===== НАВИГАЦИЯ «← Назад / Далее →» ===== */
+.sira-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+.sira-nav__btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.sira-nav__btn--prev {
+    background: var(--surface-3);
+    color: var(--text);
+    border-color: var(--surface-3);
+}
+.sira-nav__btn--next {
+    background: linear-gradient(135deg, var(--success), var(--primary));
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+.sira-nav__btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.sira-nav__btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+html[data-theme="dark"] .sira-nav__btn--next { color: #10261a; }
+html[dir="rtl"] .sira-nav { flex-direction: row-reverse; }
+
+/* ===== ИНТРИГУЮЩАЯ СВЯЗКА В КОНЦЕ ГЛАВЫ ===== */
+.sira-bridge {
+    position: relative;
+    margin: 28px 0 0;
+    padding: 16px 18px 16px 20px;
+    border-radius: 0 12px 12px 0;
+    border-left: 3px solid #b58a2b;
+    background: rgba(217, 167, 44, 0.10);
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--text);
+}
+.sira-bridge::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 6px;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #8a5a1f;
+}
+html[dir="rtl"] .sira-bridge {
+    border-left: 0;
+    border-right: 3px solid #b58a2b;
+    border-radius: 12px 0 0 12px;
+    padding: 16px 20px 16px 18px;
+}
+html[dir="rtl"] .sira-bridge::before { font-family: 'Cairo', sans-serif; }
+html[data-theme="dark"] .sira-bridge { background: rgba(217, 180, 90, 0.10); border-left-color: #d9b45a; }
+html[data-theme="dark"] .sira-bridge::before { color: #d9b45a; }
+html[data-theme="dark"][dir="rtl"] .sira-bridge { border-right-color: #d9b45a; }
 
 /* ===== ПРЕМИУМ / ВХОД ===== */
 .sira-access-card { max-width: 420px; }

@@ -1005,6 +1005,26 @@ html[data-theme="dark"] .badge-pro {
     color: #ffffff;
 }
 
+/* Закрытые уроки: заметный, отдельно кликабельный замок → экран покупки PRO */
+.lesson-item--locked { border-style: dashed; }
+.lesson-item--locked .lesson-item-info h4,
+.lesson-item--locked .lesson-item-info p { color: var(--muted); }
+.lesson-status--locked {
+    cursor: pointer;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    font-size: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lesson-status--locked:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(217, 167, 44, 0.18);
+}
+html[data-theme="dark"] .lesson-status--locked {
+    background: rgba(217, 180, 90, 0.18);
+    color: #e8c877;
+}
+
 /* ===== МОДАЛКИ ===== */
 .modal-overlay {
     display: none;
