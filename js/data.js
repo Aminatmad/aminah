@@ -294,14 +294,14 @@ const oldLessonsData = {
 const booksData = {
   "1": {
     "title": {
-      "ru": "Основы веры: учебный курс по Корану и достоверной Сунне",
-      "en": "Foundations of Faith: a course based on the Quran and authentic Sunnah",
-      "ar": "أسس الإيمان: دورةٌ مستندة إلى القرآن والسنة الصحيحة"
+      "ru": "Основа веры",
+      "en": "The Foundation of Faith",
+      "ar": "أساس الإيمان"
     },
     "author": {
       "ru": "Учебный курс AMANAH",
-      "en": "AMANAH study course",
-      "ar": "دورة «أمانة» التعليمية"
+      "en": "AMANAH Study Course",
+      "ar": "دورة أمانة"
     },
     "desc": {
       "ru": "Что такое вера, почему она важна и как её изучать.",
@@ -546,8 +546,8 @@ const booksData = {
   },
   "2": {
     "title": {
-      "ru": "Джами' аль-'улюм ва-ль-хикам",
-      "en": "Jami' al-Ulum wa-l-Hikam",
+      "ru": "Сборник знаний и мудрости",
+      "en": "The Book of Knowledge and Wisdom",
       "ar": "جامع العلوم والحكم"
     },
     "author": {
@@ -854,8 +854,16 @@ const booksData = {
     ]
   },
   "3": {
-    "title": "Аль-Акыда ат-Тахавийя",
-    "author": "Абу Джафар ат-Тахави",
+    "title": {
+      "ru": "Правила веры ат-Тахави",
+      "en": "The Creed of at-Tahawi",
+      "ar": "العقيدة الطحاوية"
+    },
+    "author": {
+      "ru": "Абу Джафар ат-Тахави",
+      "en": "Abu Jafar at-Tahawi",
+      "ar": "أبو جعفر الطحاوي"
+    },
     "desc": "Классический текст акыды.",
     "benefits": "Поймешь вероубеждение праведных предшественников.",
     "lessons": [
@@ -1090,8 +1098,16 @@ const booksData = {
     ]
   },
   "4": {
-    "title": "Важные уроки для всей уммы",
-    "author": "Абдуль-Азиз ибн Баз",
+    "title": {
+      "ru": "Важные уроки для всей общины",
+      "en": "Important Lessons for the Whole Community",
+      "ar": "الدروس المهمة لعموم الأمة"
+    },
+    "author": {
+      "ru": "Абдуль-Азиз ибн Баз",
+      "en": "Abdulaziz ibn Baz",
+      "ar": "عبد العزيز بن باز"
+    },
     "desc": "Сборник уроков по фикху.",
     "benefits": "Получишь базовые знания по поклонению.",
     "lessons": [
@@ -1383,8 +1399,16 @@ const booksData = {
     ]
   },
   "5": {
-    "title": "Умдат аль-Ахкам",
-    "author": "Абдуль-Гани аль-Макдиси",
+    "title": {
+      "ru": "Основы правовых решений",
+      "en": "The Basis of Legal Rulings",
+      "ar": "عمدة الأحكام"
+    },
+    "author": {
+      "ru": "Абдуль-Гани аль-Макдиси",
+      "en": "Abdulghani al-Maqdisi",
+      "ar": "عبد الغني المقدسي"
+    },
     "desc": "Хадисы о правовых решениях.",
     "benefits": "Изучишь фикх на основе хадисов.",
     "lessons": [
@@ -1639,8 +1663,8 @@ const booksData = {
   },
   "6": {
     "title": {
-      "ru": "Аль-Муватта",
-      "en": "Al-Muwatta",
+      "ru": "Свод имама Малика",
+      "en": "The Collection of Imam Malik",
       "ar": "الموطأ"
     },
     "author": {
@@ -1967,8 +1991,8 @@ const booksData = {
   },
   "7": {
     "title": {
-      "ru": "Китаб аль-Иман",
-      "en": "Kitab al-Iman",
+      "ru": "Книга веры",
+      "en": "The Book of Faith",
       "ar": "كتاب الإيمان"
     },
     "author": {
@@ -2294,8 +2318,16 @@ const booksData = {
     ]
   },
   "8": {
-    "title": "Булюг аль-Марам",
-    "author": "Ибн Хаджар аль-Аскаляни",
+    "title": {
+      "ru": "Достижение цели",
+      "en": "Attaining the Goal",
+      "ar": "بلوغ المرام"
+    },
+    "author": {
+      "ru": "Ибн Хаджар аль-Аскалани",
+      "en": "Ibn Hajar al-Asqalani",
+      "ar": "ابن حجر العسقلاني"
+    },
     "desc": "Достижение цели в хадисах.",
     "benefits": "Освоишь аргументацию в фикхе.",
     "lessons": [
@@ -2644,8 +2676,16 @@ const booksData = {
     ]
   },
   "9": {
-    "title": "Аль-Адаб аль-Муфрад",
-    "author": "Имам аль-Бухари",
+    "title": {
+      "ru": "Книга о нраве",
+      "en": "The Book of Manners",
+      "ar": "الأدب المفرد"
+    },
+    "author": {
+      "ru": "Имам аль-Бухари",
+      "en": "Imam al-Bukhari",
+      "ar": "الإمام البخاري"
+    },
     "desc": "Книга о благонравии.",
     "benefits": "Улучшишь свой характер и поведение.",
     "lessons": [
@@ -2881,8 +2921,8 @@ const booksData = {
   },
   "10": {
     "title": {
-      "ru": "Аш-Шама'иль аль-Мухаммадийя",
-      "en": "Ash-Shama'il al-Muhammadiyyah",
+      "ru": "Облик Пророка",
+      "en": "The Character of the Prophet",
       "ar": "الشمائل المحمدية"
     },
     "author": {
@@ -3190,14 +3230,14 @@ const booksData = {
   },
   "11": {
     "title": {
-      "ru": "Сира Ибн Хишама: классический источник",
-      "en": "Sirah of Ibn Hisham: a classical source",
-      "ar": "سيرة ابن هشام: مصدرٌ كلاسيكي"
+      "ru": "Жизнеописание Ибн Хишама",
+      "en": "The Biography by Ibn Hisham",
+      "ar": "سيرة ابن هشام"
     },
     "author": {
-      "ru": "Ибн Хишам (по проверенному академическому изданию)",
-      "en": "Ibn Hisham (a verified academic edition)",
-      "ar": "ابن هشام (طبعةٌ أكاديمية محقّقة)"
+      "ru": "Ибн Хишам",
+      "en": "Ibn Hisham",
+      "ar": "ابن هشام"
     },
     "desc": {
       "ru": "Ранний свод жизнеописания Пророка ﷺ.",
@@ -3555,8 +3595,16 @@ const booksData = {
     ]
   },
   "12": {
-    "title": "Пророческая сира",
-    "author": "Ибн Касир",
+    "title": {
+      "ru": "Жизнеописание Пророка",
+      "en": "The Prophet's Biography",
+      "ar": "السيرة النبوية"
+    },
+    "author": {
+      "ru": "Имам Ибн Касир",
+      "en": "Imam Ibn Kathir",
+      "ar": "الإمام ابن كثير"
+    },
     "desc": "Сира от известного мухаддиса.",
     "benefits": "Поймешь историю в свете Корана и Сунны.",
     "lessons": [

@@ -58,6 +58,17 @@ function currentContentLang() {
     try { return localStorage.getItem('amanah_lang') || 'ru'; } catch (e) { return 'ru'; }
 }
 
+/* Обложка книги «Основа веры» меняется вместе с языком интерфейса:
+   RU / EN / AR — три разных изображения с надписями на нужном языке. */
+function applyCoverLang() {
+    let lang = currentContentLang();
+    if (['ru', 'en', 'ar'].indexOf(lang) === -1) lang = 'ru';
+    document.querySelectorAll('.square-cover-img[data-cover-ru]').forEach(img => {
+        const src = img.getAttribute('data-cover-' + lang) || img.getAttribute('data-cover-ru');
+        if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+}
+
 function L(value) {
     if (value == null) return '';
     const lang = currentContentLang();
@@ -721,6 +732,12 @@ function goPremiumScreen(type, parent, id) {
             window.sessionStorage.setItem('amanah_premium_target',
                 JSON.stringify({ type: type, parent: parent, id: (id != null ? id : null) }));
         }
+        // Запоминаем, ОТКУДА пришли: «Назад» на экране Премиума вернёт сюда же,
+        // а не в Настройки → Профиль.
+        window.sessionStorage.setItem('amanah_premium_return', JSON.stringify({
+            url: window.location.href,
+            scroll: window.scrollY || document.documentElement.scrollTop || 0
+        }));
     } catch (e) { /* приватный режим — просто уходим на экран */ }
 
     // Если экран Премиума уже открыт на этой странице — не перезагружаем
@@ -1019,6 +1036,12 @@ function openLesson(type, parent, id) {
         const scrollPos = window.scrollY || document.documentElement.scrollTop;
         sessionStorage.setItem(`scroll_${parent}`, scrollPos);
     }
+    // Книги и темы: запоминаем, до куда долистал список, чтобы «Назад»
+    // вернул на то же место, а не в самое начало.
+    if (type === 'book' || type === 'topic') {
+        const scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
+        try { sessionStorage.setItem('scroll_page_' + type + '_' + parent, String(scrollPos)); } catch (e) {}
+    }
 
     // Проверка PRO для книг
     if (type === 'book') {
@@ -1125,15 +1148,29 @@ function renderLessonCards() {
 // setTimeout: в PWA таймеры могут «замораживаться», и флаг оставался навсегда включённым).
 let lastBackTs = 0;
 
+// Восстанавливаем прокрутку списка ПОСЛЕ showPage(), который сбрасывает её в 0.
+// Двойной кадр нужен, чтобы браузер успел отрисовать новую страницу.
+function restorePageScroll(type, parent) {
+    try {
+        const v = sessionStorage.getItem('scroll_page_' + type + '_' + parent);
+        if (v !== null) {
+            const top = parseInt(v, 10) || 0;
+            requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, top)));
+        }
+    } catch (e) {}
+}
+
 function leaveLessonPage() {
     if (lessonType === 'topic' && parentId != null) {
         openTopic(parentId);
+        restorePageScroll('topic', parentId);
         return;
     }
     if (lessonType === 'book') {
         const bookId = currentBookId || parentId;
         if (bookId != null && document.getElementById('book-page')) {
             openBook(bookId);
+            restorePageScroll('book', bookId);
             return;
         }
     }
@@ -1332,6 +1369,8 @@ document.addEventListener('click', function(e) {
 function saveScrollAndOpenBook(bookId) {
     const scrollPos = window.scrollY || document.documentElement.scrollTop;
     sessionStorage.setItem('catalog_scroll_pos', scrollPos);
+    // Новый заход в книгу начинаем сверху; старую позицию её списка не тянем.
+    try { sessionStorage.removeItem('scroll_page_book_' + bookId); } catch (e) {}
     openBook(bookId);
 }
 
@@ -2075,6 +2114,7 @@ function initPage() {
     // 0. Тема: синхронизируем атрибут и цвет системной панели
     applyTheme(getTheme());
     renderLessonCards();
+    applyCoverLang();
 
     // 1. Кнопка «Назад к урокам» — быстрый тап для телефонов и PWA
     const lessonBackBtn = document.getElementById('lesson-back-btn');
@@ -2089,6 +2129,17 @@ function initPage() {
     // 3. Возврат прокрутки в каталоге
     const knowledgePage = document.getElementById('knowledge-page');
     if (knowledgePage && knowledgePage.classList.contains('active')) restoreScroll();
+
+    // 3.1 Возврат с экрана покупки Премиума: если history.back() не сработал,
+    // восстанавливаем позицию, сохранённую в goPremiumScreen().
+    try {
+        const backScroll = sessionStorage.getItem('amanah_restore_scroll');
+        if (backScroll !== null) {
+            sessionStorage.removeItem('amanah_restore_scroll');
+            const top = parseInt(backScroll, 10) || 0;
+            requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, top)));
+        }
+    } catch (e) {}
 
     // 4. Переход по ссылке catalog.html?book=..&lesson=.. (из профиля) — ОДИН раз
     const urlParams = new URLSearchParams(window.location.search);
@@ -2123,6 +2174,7 @@ document.addEventListener('amanah:languagechange', () => {
     try {
         if (document.getElementById('profile-content')) renderProfile();
         renderLessonCards();
+        applyCoverLang();
 
         const lessonPage = document.getElementById('lesson-page');
         if (lessonPage && lessonPage.classList.contains('active') && lessonType && currentLessonId != null) {

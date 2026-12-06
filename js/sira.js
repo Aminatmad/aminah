@@ -549,9 +549,15 @@
             }
             return;
         }
-        /* Внутри уже открытой книги идём без повторной проверки доступа —
-           как единая книга, без возврата к общему списку. */
-        openLessonFlow(activeIndex + 1);
+        var ni = activeIndex + 1;
+        /* Следующая глава без Премиума закрыта: уводим на экран покупки,
+           а НЕ открываем урок — так же, как при клике по точке на карте. */
+        if (ni > 0 && !hasPro() && getDone().indexOf(String(ni)) === -1) {
+            if (typeof window.goPremiumScreen === 'function') window.goPremiumScreen('sira', ni);
+            else openAccessNow(isGuest() ? 'guest' : 'premium');
+            return;
+        }
+        openLessonFlow(ni);
     }
 
     function goPrev() {

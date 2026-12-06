@@ -30,10 +30,10 @@
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=22">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=52">
+    <link rel="manifest" href="manifest.webmanifest?v=58">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -103,61 +103,77 @@
 
             <h3 class="block-title" style="margin: 20px 0 15px; font-size: 18px;" data-i18n="catalog.groupAqida">Акыда и единобожие</h3>
             <div class="square-grid">
-                <div class="square-card" onclick="saveScrollAndOpenBook(1)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#d4af37" stroke-width="2.5"/><circle cx="32" cy="32" r="6" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.1">Основы веры: учебный курс по Корану и достоверной Сунне</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(1)">
+                    <img class="square-cover-img" src="images/osnova-cover-ru.png"
+                         data-cover-ru="images/osnova-cover-ru.png"
+                         data-cover-en="images/osnova-cover-en.png"
+                         data-cover-ar="images/osnova-cover-ar.png"
+                         alt="Основа веры" loading="lazy" decoding="async" />
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.1">Основа веры</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(2)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 8L40 24H56L44 36L50 52L32 42L14 52L20 36L8 24H24L32 8Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.2">Джами' аль-'улюм ва-ль-хикам</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(2)">
+                    <img class="square-cover-img" src="images/book-cover-2.png" alt="Сборник знаний и мудрости" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-2.png" data-cover-en="images/book-cover-2-en.png" data-cover-ar="images/book-cover-2-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.2">Сборник знаний и мудрости</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(3)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="8" fill="#d4af37"/><path d="M32 8V18M32 46V56M8 32H18M46 32H56M15 15L22 22M42 42L49 49M49 15L42 22M22 42L15 49" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.3">Аль-Акыда ат-Тахавийя</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(3)">
+                    <img class="square-cover-img" src="images/book-cover-3.png" alt="Правила веры ат-Тахави" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-3.png" data-cover-en="images/book-cover-3-en.png" data-cover-ar="images/book-cover-3-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.3">Правила веры ат-Тахави</div>
                 </div>
             </div>
 
             <h3 class="block-title" style="margin: 20px 0 15px; font-size: 18px;" data-i18n="catalog.groupFiqh">Фикх и поклонение</h3>
             <div class="square-grid">
-                <div class="square-card" onclick="saveScrollAndOpenBook(4)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M12 16C12 12 16 10 20 12C26 14 32 16 32 16C32 16 38 14 44 12C48 10 52 12 52 16V50C52 52 48 52 44 50C38 48 32 50 32 50C32 50 26 48 20 50C16 52 12 52 12 50V16Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 16V50" stroke="#d4af37" stroke-width="2.5"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.4">Важные уроки для всей уммы</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(4)">
+                    <img class="square-cover-img" src="images/book-cover-4.png" alt="Важные уроки для всей общины" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-4.png" data-cover-en="images/book-cover-4-en.png" data-cover-ar="images/book-cover-4-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.4">Важные уроки для всей общины</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(5)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M16 8H40L48 16V56H16V8Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 8V16H48M22 28H42M22 36H42M22 44H34" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.5">Умдат аль-Ахкам</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(5)">
+                    <img class="square-cover-img" src="images/book-cover-5.png" alt="Основы правовых решений" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-5.png" data-cover-en="images/book-cover-5-en.png" data-cover-ar="images/book-cover-5-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.5">Основы правовых решений</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(6)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 52C32 52 12 40 12 26C12 19 17 14 24 14C27.5 14 32 17 32 17C32 17 36.5 14 40 14C47 14 52 19 52 26C52 40 32 52 32 52Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 24L33.5 28L38 29L34.5 32L35.5 36L32 34L28.5 36L29.5 32L26 29L30.5 28L32 24Z" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.6">Аль-Муватта</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(6)">
+                    <img class="square-cover-img" src="images/book-cover-6.png" alt="Свод имама Малика" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-6.png" data-cover-en="images/book-cover-6-en.png" data-cover-ar="images/book-cover-6-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.6">Свод имама Малика</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(7)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="#d4af37" stroke-width="2.5"/><path d="M32 14V32L42 42" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.7">Китаб аль-Иман</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(7)">
+                    <img class="square-cover-img" src="images/book-cover-7.png" alt="Книга веры" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-7.png" data-cover-en="images/book-cover-7-en.png" data-cover-ar="images/book-cover-7-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.7">Книга веры</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(8)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 10C32 10 16 30 16 40C16 48.837 23.163 56 32 56C40.837 56 48 48.837 48 40C48 30 32 10 32 10Z" stroke="#d4af37" stroke-width="2.5"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.8">Булюг аль-Марам</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(8)">
+                    <img class="square-cover-img" src="images/book-cover-8.png" alt="Достижение цели" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-8.png" data-cover-en="images/book-cover-8-en.png" data-cover-ar="images/book-cover-8-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.8">Достижение цели</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(9)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 52C32 52 12 40 12 26C12 19 17 14 24 14C27.5 14 32 17 32 17C32 17 36.5 14 40 14C47 14 52 19 52 26C52 40 32 52 32 52Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 24L33.5 28L38 29L34.5 32L35.5 36L32 34L28.5 36L29.5 32L26 29L30.5 28L32 24Z" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.9">Аль-Адаб аль-Муфрад</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(9)">
+                    <img class="square-cover-img" src="images/book-cover-9.png" alt="Книга о нраве" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-9.png" data-cover-en="images/book-cover-9-en.png" data-cover-ar="images/book-cover-9-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.9">Книга о нраве</div>
                 </div>
             </div>
 
             <h3 class="block-title" style="margin: 20px 0 15px; font-size: 18px;" data-i18n="catalog.groupSira">Сира — жизнеописание Пророка Мухаммада ﷺ</h3>
             <div class="square-grid">
-                <div class="square-card" onclick="saveScrollAndOpenBook(10)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 20C32 20 24 14 12 14V46C24 46 32 52 32 52C32 52 40 46 52 46V14C40 14 32 20 32 20Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 20V52" stroke="#d4af37" stroke-width="2.5"/><path d="M44 10L45.2 13.8L49 15L45.2 16.2L44 20L42.8 16.2L39 15L42.8 13.8L44 10Z" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.10">Аш-Шама'иль аль-Мухаммадийя</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(10)">
+                    <img class="square-cover-img" src="images/book-cover-10.png" alt="Облик Пророка" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-10.png" data-cover-en="images/book-cover-10-en.png" data-cover-ar="images/book-cover-10-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.10">Облик Пророка</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(11)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 20C32 20 24 14 12 14V46C24 46 32 52 32 52C32 52 40 46 52 46V14C40 14 32 20 32 20Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 20V52" stroke="#d4af37" stroke-width="2.5"/><path d="M44 10L45.2 13.8L49 15L45.2 16.2L44 20L42.8 16.2L39 15L42.8 13.8L44 10Z" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.11">Сира Ибн Хишама: классический источник</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(11)">
+                    <img class="square-cover-img" src="images/book-cover-11.png" alt="Жизнеописание Ибн Хишама" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-11.png" data-cover-en="images/book-cover-11-en.png" data-cover-ar="images/book-cover-11-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.11">Жизнеописание Ибн Хишама</div>
                 </div>
-                <div class="square-card" onclick="saveScrollAndOpenBook(12)">
-                    <div class="square-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 20C32 20 24 14 12 14V46C24 46 32 52 32 52C32 52 40 46 52 46V14C40 14 32 20 32 20Z" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 20V52" stroke="#d4af37" stroke-width="2.5"/><path d="M44 10L45.2 13.8L49 15L45.2 16.2L44 20L42.8 16.2L39 15L42.8 13.8L44 10Z" fill="#d4af37"/></svg></div>
-                    <div class="square-title" data-i18n="catalog.book.12">Пророческая сира</div>
+                <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(12)">
+                    <img class="square-cover-img" src="images/book-cover-12.png" alt="Жизнеописание Пророка" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-12.png" data-cover-en="images/book-cover-12-en.png" data-cover-ar="images/book-cover-12-ar.png">
+                    <div class="square-cover-shade"></div>
+                    <div class="square-title square-title--cover" data-i18n="catalog.book.12">Жизнеописание Пророка</div>
                 </div>
             </div>
         </section>
@@ -356,18 +372,18 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=32"></script>
+    <script defer src="js/translations.js?v=35"></script>
     <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
-    <script defer src="js/data.js?v=6"></script>
+    <script defer src="js/data.js?v=8"></script>
     <!-- Полноценные уроки разделов «Знания» (RU/EN/AR) -->
     <script defer src="js/lessons-aqeedah.js?v=5"></script>
     <script defer src="js/lessons-fiqh.js?v=6"></script>
     <script defer src="js/lessons-sira.js?v=5"></script>
     <script defer src="js/lessons-content.js?v=4"></script>
-    <script defer src="js/app.js?v=12"></script>
+    <script defer src="js/app.js?v=14"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/notifications.js?v=52"></script>
+    <script defer src="js/notifications.js?v=58"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

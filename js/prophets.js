@@ -168,12 +168,30 @@
         var b = maps();
         return !!(b && b.maps && b.maps[prophetKey(i)]);
     }
+    /* ---------- Позиция списка пророков ----------
+       Уходим на карту пророка / в Сиру и возвращаемся — чтобы не оказаться
+       в самом начале, а остаться там, до куда долистали. */
+    function saveListScroll() {
+        try { sessionStorage.setItem('sira_list_scroll', String(window.scrollY || window.pageYOffset || 0)); } catch (e) {}
+    }
+    function restoreListScroll() {
+        try {
+            const v = sessionStorage.getItem('sira_list_scroll');
+            if (v !== null) {
+                sessionStorage.removeItem('sira_list_scroll');
+                const top = parseInt(v, 10) || 0;
+                requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, top)));
+            }
+        } catch (e) {}
+    }
     function openProphetMap(key) {
+        saveListScroll();
         window.location.href = 'prophet.html?p=' + encodeURIComponent(key);
     }
 
     /* ---------- 25-й пророк открывает старую интерактивную карту Сиры ---------- */
     function openSeerah() {
+        saveListScroll();
         window.location.href = 'seerah.html';
     }
 
@@ -289,6 +307,7 @@
         bind();
         render();
         initParallax();
+        restoreListScroll();
     }
 
     window.Prophets = {

@@ -139,6 +139,23 @@
     }
 
     function close() {
+        /* Если пришли с закрытого урока/главы — «Назад» возвращает ТУДА ЖЕ,
+           а не в Настройки → Профиль. history.back() сохраняет и скролл,
+           и состояние исходной страницы (открытую главу в т.ч.). */
+        var ret = null;
+        try { ret = window.sessionStorage.getItem('amanah_premium_return'); } catch (e) {}
+        if (ret) {
+            try {
+                var r = JSON.parse(ret) || {};
+                window.sessionStorage.removeItem('amanah_premium_return');
+                if (window.history.length > 1) { window.history.back(); return; }
+                if (r.url) {
+                    window.sessionStorage.setItem('amanah_restore_scroll', String(r.scroll || 0));
+                    window.location.href = r.url;
+                    return;
+                }
+            } catch (e) { /* идём обычным путём */ }
+        }
         if (typeof window.showPage === 'function') window.showPage('settings-page');
         document.title = t('page.settingsTitle', null, 'AMANAH — Настройки');
         try { window.history.replaceState(null, '', 'settings.html'); } catch (e) {}
