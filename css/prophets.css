@@ -490,3 +490,87 @@ html[lang="ar"] .prophets-modal h3 { font-family: 'Cairo', 'Montserrat', sans-se
     .prophet-stop { animation: none; }
     .prophet-plate, .prophet-plate__num { transition: none; }
 }
+
+/* ============================================================
+   7. Карта истории ОДНОГО пророка (prophet.html)
+   ------------------------------------------------------------
+   Тот же интерфейс: извилистая линия, фон, плашки. Отличия:
+   названия глав ВСЕГДА видны на плашке (как оглавление), замков
+   и PRO-меток нет. Стили лежат здесь, чтобы обе страницы («Пророки»
+   и карта пророка) выглядели одинаково.
+   ============================================================ */
+.prophet-map-hero { margin-top: 14px; }
+.prophet-map-body .back-btn { margin-bottom: 4px; }
+
+.prophet-plate__kicker {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 9.5px; font-weight: 800;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--gold);
+}
+.prophet-plate--chapter .prophet-plate__name {
+    display: block;
+    font-size: 16px; font-weight: 800; line-height: 1.32;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+html[lang="ar"] .prophet-plate--chapter .prophet-plate__name {
+    font-family: 'Cairo', 'Montserrat', sans-serif;
+}
+html[lang="ar"] .prophet-plate__kicker {
+    font-family: 'Cairo', 'Montserrat', sans-serif;
+    letter-spacing: 0; text-transform: none;
+}
+
+/* Зелёная «печать пророчества» — это стиль 25-й плашки Мухаммада ﷺ.
+   На карте глав он не нужен: в #prophets-stops добавлен хвостовой <span>,
+   поэтому ни одна глава не попадает под :last-child. Дополнительно
+   сбрасываем правила на случай другой разметки. */
+html.prophet-map-root .prophet-stop:last-child { z-index: 2; }
+html.prophet-map-root .prophet-stop:last-child .prophet-plate,
+html[data-theme="dark"].prophet-map-root .prophet-stop:last-child .prophet-plate {
+    background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 62%, var(--gold-soft) 100%) !important;
+    border-color: rgba(181, 138, 43, .55);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .55),
+        0 10px 26px rgba(18, 30, 21, .14),
+        0 3px 10px rgba(181, 138, 43, .12);
+}
+html.prophet-map-root .prophet-stop:last-child .prophet-plate__num {
+    background: linear-gradient(135deg, #f5dfa0 0%, #d9a72c 55%, #b58a2b 100%);
+    color: #1b3a26;
+    box-shadow: 0 4px 12px rgba(181, 138, 43, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html.prophet-map-root .prophet-stop:last-child .prophet-plate__name { color: var(--text); }
+
+/* Скобки у строки honor в модалке списка пророков здесь не нужны */
+html.prophet-map-root .prophets-modal__honor::before,
+html.prophet-map-root .prophets-modal__honor::after { content: none; }
+
+/* Честная заглушка для пророка, чья карта ещё не собрана */
+.prophet-map-empty {
+    margin: 18px 0 26px;
+    padding: 26px 18px;
+    border-radius: var(--radius-lg, 24px);
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    text-align: center;
+    font-size: 14px; color: var(--text-soft);
+}
+.prophet-map-empty[hidden] { display: none; }
+
+/* Если карта пророка ещё не собрана, прячем ленту и подсказку.
+   Явное правило важно: у .prophets-feed есть фоновые градиенты,
+   поэтому пользовательский [hidden] надо подстраховать. */
+.prophets-feed[hidden],
+.prophets-tap-hint[hidden],
+html.prophet-map-root .prophets-hero [hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+    .prophet-plate--chapter .prophet-plate__name { font-size: 14px; line-height: 1.3; }
+    .prophet-plate__kicker { font-size: 9px; margin-bottom: 2px; }
+}
+@media (max-width: 340px) {
+    .prophet-plate--chapter .prophet-plate__name { font-size: 13px; }
+}

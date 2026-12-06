@@ -2,6 +2,8 @@
    AMANAH · «Пророки» — лента из 25 пророков, упомянутых в Коране
    Строит извилистую SVG-линию, равные маркеры и модалку-заглушку.
    Имена локализованы: RU / EN / AR.
+   Адам и остальные 23 пророка ведут на свои карты глав (prophet.html),
+   Мухаммад ﷺ (25-й) — на seerah.html. Порядок карт — из prophet-maps.js.
    ============================================================ */
 (function (window, document) {
     'use strict';
@@ -9,8 +11,8 @@
     /* 25 пророков в хронологическом порядке */
     var PROPHETS = [
         { ru: 'Адам',       en: 'Adam',       ar: 'آدم' },
-        { ru: 'Идрис',      en: 'Idris',      ar: 'إدريس' },
         { ru: 'Нух',        en: 'Noah',       ar: 'نوح' },
+        { ru: 'Идрис',      en: 'Idris',      ar: 'إدريس' },
         { ru: 'Худ',        en: 'Hud',        ar: 'هود' },
         { ru: 'Салих',      en: 'Salih',      ar: 'صالح' },
         { ru: 'Ибрахим',    en: 'Abraham',    ar: 'إبراهيم' },
@@ -154,6 +156,22 @@
         if (openIndex >= 0) fillModal(openIndex);
     }
 
+    /* ---------- Карты глав остальных 24 пророков ----------
+       Порядок берём из единого списка js/prophet-maps.js, чтобы
+       номера плашек и ключи карт никогда не расходились. */
+    function maps() { return window.PROPHET_MAPS || null; }
+    function prophetKey(i) {
+        var b = maps();
+        return (b && b.order && b.order[i]) ? b.order[i] : 'adam';
+    }
+    function hasMap(i) {
+        var b = maps();
+        return !!(b && b.maps && b.maps[prophetKey(i)]);
+    }
+    function openProphetMap(key) {
+        window.location.href = 'prophet.html?p=' + encodeURIComponent(key);
+    }
+
     /* ---------- 25-й пророк открывает старую интерактивную карту Сиры ---------- */
     function openSeerah() {
         window.location.href = 'seerah.html';
@@ -232,8 +250,10 @@
                 if (!btn) return;
                 var i = parseInt(btn.getAttribute('data-prophet'), 10);
                 if (isNaN(i)) return;
-                /* Мухаммад ﷺ -> отдельная страница с картой Сиры; остальные -> заглушка */
+                /* 1–24 -> карта глав своего пророка; 25-й (Мухаммад ﷺ)
+                   -> карта Сиры. Если данных нет, остаётся старая заглушка. */
                 if (i === PROPHETS.length - 1) openSeerah();
+                else if (hasMap(i)) openProphetMap(prophetKey(i));
                 else open(i);
             });
         }
@@ -278,6 +298,7 @@
         list: PROPHETS,
         points: points,
         parallax: initParallax,
+        openProphetMap: openProphetMap,
         openSeerah: openSeerah
     };
 

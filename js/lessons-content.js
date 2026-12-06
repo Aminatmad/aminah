@@ -96,7 +96,7 @@
         ]},
         { id: 109, title: { ru: 'Праведные халифы и акыда', en: 'The Rightly Guided Caliphs and creed', ar: 'الخلفاء الراشدون والعقيدة' }, lessons: [
             L('a8_3',
-              { ru: 'Абу Бакр, Умар, Усман, Али رضي الله عنهم', en: 'Abu Bakr, Umar, Uthman and Ali رضي الله عنهم', ar: 'أبو بكر وعمر وعثمان وعلي رضي الله عنهم' },
+              { ru: 'Абу Бакр, Умар, Усман, Али (да будет доволен ими Аллах)', en: 'Abu Bakr, Umar, Uthman and Ali (may Allah be pleased with them)', ar: 'أبو بكر وعمر وعثمان وعلي رضي الله عنهم' },
               { ru: 'Как они защищали вероубеждение общины.', en: 'How they protected the creed of the community.', ar: 'كيف حفظوا عقيدة الأمة.' })
         ]}
     );
@@ -130,7 +130,7 @@
         { id: 308, title: { ru: 'Ключевые события жизни Пророка ﷺ', en: 'Key events in the life of the Prophet ﷺ', ar: 'محطات في حياة النبي ﷺ' }, lessons: [
             L('s8_1',
               { ru: 'До пророчества', en: 'Before prophethood', ar: 'قبل البعثة' },
-              { ru: 'Рождение, детство, «Аль-Амин», брак с Хадиджей رضي الله عنها.', en: 'Birth, childhood, al-Amin, marriage to Khadijah رضي الله عنها.', ar: 'المولد والنشأة والأمين والزواج من خديجة رضي الله عنها.' }),
+              { ru: 'Рождение, детство, «Аль-Амин», брак с Хадиджей (да будет доволен ею Аллах).', en: 'Birth, childhood, al-Amin, marriage to Khadijah (may Allah be pleased with her).', ar: 'المولد والنشأة والأمين والزواج من خديجة رضي الله عنها.' }),
             L('s8_2',
               { ru: 'Первое откровение', en: 'The first revelation', ar: 'نزول الوحي أول مرة' },
               { ru: 'Пещера Хира и первые аяты суры 96.', en: 'The cave of Hira and the first verses of Surah 96.', ar: 'غار حراء وأول آيات سورة العلق.' }),
@@ -142,6 +142,29 @@
               { ru: 'Прощальная хутба и завершение миссии.', en: 'The Farewell Sermon and the completion of the mission.', ar: 'خطبة الوداع واكتمال الرسالة.' })
         ]}
     );
+
+    /* ---------- 4. Строгий логический порядок тем ----------
+       Порядок задаётся здесь одним списком: сначала вводные темы, затем
+       основные, в конце — углубления и дополнительные разделы.
+       ID тем и уроков НЕ меняются, поэтому прогресс, ссылки openTopic(id)
+       и кнопки «Назад/Далее» (они считаются по topic.lessons) остаются целыми.
+       Если позже добавят новую тему, она не потеряется: попадёт в конец. */
+    var TOPIC_ORDER = {
+        1: [100, 105, 101, 102, 104, 103, 106, 107, 108, 109],   // Акыда
+        2: [208, 201, 202, 204, 203, 205, 206, 207, 209],         // Фикх
+        3: [301, 302, 304, 308, 305, 307, 303, 306]               // Сира
+    };
+    Object.keys(TOPIC_ORDER).forEach(function (sid) {
+        if (!sections[sid]) return;
+        var byId = {};
+        sections[sid].topics.forEach(function (t) { byId[t.id] = t; });
+        var sorted = [];
+        TOPIC_ORDER[sid].forEach(function (id) {
+            if (byId[id]) { sorted.push(byId[id]); delete byId[id]; }
+        });
+        Object.keys(byId).forEach(function (id) { sorted.push(byId[id]); });
+        sections[sid].topics = sorted;
+    });
 
     window.AMANAH_LESSONS_READY = { replaced: replaced, total: Object.keys(MAP).length };
 })(window);
