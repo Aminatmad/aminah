@@ -12,7 +12,7 @@
 (function (self) {
     'use strict';
 
-    var CACHE = 'amanah-shell-v52';
+    var CACHE = 'amanah-shell-v58';
 
     /* Всё, что нужно приложению целиком. Отсутствующие файлы просто
        пропускаются — install не падает из-за одной картинки. */
@@ -36,7 +36,21 @@
         './js/lessons-sira.js', './js/lessons-content.js',
         './js/dua-app.js', './js/dua-details.js',
         './js/sira.js', './js/sira-content.js',
-        './images/ico-192.jpg', './images/ico-180.png', './images/icon-512.jpg'
+        './images/ico-192.jpg', './images/ico-180.png', './images/icon-512.jpg',
+        './images/osnova-cover.png',
+        './images/osnova-cover-ru.png', './images/osnova-cover-en.png', './images/osnova-cover-ar.png',
+        './images/book-cover-2.png', './images/book-cover-3.png', './images/book-cover-4.png',
+        './images/book-cover-5.png', './images/book-cover-6.png', './images/book-cover-7.png',
+        './images/book-cover-8.png', './images/book-cover-9.png', './images/book-cover-10.png',
+        './images/book-cover-11.png', './images/book-cover-12.png',
+        './images/book-cover-2-en.png', './images/book-cover-3-en.png', './images/book-cover-4-en.png',
+        './images/book-cover-5-en.png', './images/book-cover-6-en.png', './images/book-cover-7-en.png',
+        './images/book-cover-8-en.png', './images/book-cover-9-en.png', './images/book-cover-10-en.png',
+        './images/book-cover-11-en.png', './images/book-cover-12-en.png',
+        './images/book-cover-2-ar.png', './images/book-cover-3-ar.png', './images/book-cover-4-ar.png',
+        './images/book-cover-5-ar.png', './images/book-cover-6-ar.png', './images/book-cover-7-ar.png',
+        './images/book-cover-8-ar.png', './images/book-cover-9-ar.png', './images/book-cover-10-ar.png',
+        './images/book-cover-11-ar.png', './images/book-cover-12-ar.png'
     ];
 
     self.addEventListener('install', function (event) {
