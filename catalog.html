@@ -30,10 +30,10 @@
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=22">
+    <link rel="stylesheet" href="css/style.css?v=23">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=58">
+    <link rel="manifest" href="manifest.webmanifest?v=63">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -109,18 +109,15 @@
                          data-cover-en="images/osnova-cover-en.png"
                          data-cover-ar="images/osnova-cover-ar.png"
                          alt="Основа веры" loading="lazy" decoding="async" />
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.1">Основа веры</div>
+                    <div class="book-caption" data-i18n="catalog.book.1">Основа веры</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(2)">
                     <img class="square-cover-img" src="images/book-cover-2.png" alt="Сборник знаний и мудрости" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-2.png" data-cover-en="images/book-cover-2-en.png" data-cover-ar="images/book-cover-2-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.2">Сборник знаний и мудрости</div>
+                    <div class="book-caption" data-i18n="catalog.book.2">Сборник знаний и мудрости</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(3)">
                     <img class="square-cover-img" src="images/book-cover-3.png" alt="Правила веры ат-Тахави" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-3.png" data-cover-en="images/book-cover-3-en.png" data-cover-ar="images/book-cover-3-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.3">Правила веры ат-Тахави</div>
+                    <div class="book-caption" data-i18n="catalog.book.3">Правила веры ат-Тахави</div>
                 </div>
             </div>
 
@@ -128,33 +125,27 @@
             <div class="square-grid">
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(4)">
                     <img class="square-cover-img" src="images/book-cover-4.png" alt="Важные уроки для всей общины" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-4.png" data-cover-en="images/book-cover-4-en.png" data-cover-ar="images/book-cover-4-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.4">Важные уроки для всей общины</div>
+                    <div class="book-caption" data-i18n="catalog.book.4">Важные уроки для всей общины</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(5)">
                     <img class="square-cover-img" src="images/book-cover-5.png" alt="Основы правовых решений" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-5.png" data-cover-en="images/book-cover-5-en.png" data-cover-ar="images/book-cover-5-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.5">Основы правовых решений</div>
+                    <div class="book-caption" data-i18n="catalog.book.5">Основы правовых решений</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(6)">
                     <img class="square-cover-img" src="images/book-cover-6.png" alt="Свод имама Малика" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-6.png" data-cover-en="images/book-cover-6-en.png" data-cover-ar="images/book-cover-6-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.6">Свод имама Малика</div>
+                    <div class="book-caption" data-i18n="catalog.book.6">Свод имама Малика</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(7)">
                     <img class="square-cover-img" src="images/book-cover-7.png" alt="Книга веры" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-7.png" data-cover-en="images/book-cover-7-en.png" data-cover-ar="images/book-cover-7-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.7">Книга веры</div>
+                    <div class="book-caption" data-i18n="catalog.book.7">Книга веры</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(8)">
                     <img class="square-cover-img" src="images/book-cover-8.png" alt="Достижение цели" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-8.png" data-cover-en="images/book-cover-8-en.png" data-cover-ar="images/book-cover-8-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.8">Достижение цели</div>
+                    <div class="book-caption" data-i18n="catalog.book.8">Достижение цели</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(9)">
                     <img class="square-cover-img" src="images/book-cover-9.png" alt="Книга о нраве" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-9.png" data-cover-en="images/book-cover-9-en.png" data-cover-ar="images/book-cover-9-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.9">Книга о нраве</div>
+                    <div class="book-caption" data-i18n="catalog.book.9">Книга о нраве</div>
                 </div>
             </div>
 
@@ -162,18 +153,15 @@
             <div class="square-grid">
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(10)">
                     <img class="square-cover-img" src="images/book-cover-10.png" alt="Облик Пророка" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-10.png" data-cover-en="images/book-cover-10-en.png" data-cover-ar="images/book-cover-10-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.10">Облик Пророка</div>
+                    <div class="book-caption" data-i18n="catalog.book.10">Облик Пророка</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(11)">
                     <img class="square-cover-img" src="images/book-cover-11.png" alt="Жизнеописание Ибн Хишама" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-11.png" data-cover-en="images/book-cover-11-en.png" data-cover-ar="images/book-cover-11-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.11">Жизнеописание Ибн Хишама</div>
+                    <div class="book-caption" data-i18n="catalog.book.11">Жизнеописание Ибн Хишама</div>
                 </div>
                 <div class="square-card square-card--cover" onclick="saveScrollAndOpenBook(12)">
                     <img class="square-cover-img" src="images/book-cover-12.png" alt="Жизнеописание Пророка" loading="lazy" decoding="async" / data-cover-ru="images/book-cover-12.png" data-cover-en="images/book-cover-12-en.png" data-cover-ar="images/book-cover-12-ar.png">
-                    <div class="square-cover-shade"></div>
-                    <div class="square-title square-title--cover" data-i18n="catalog.book.12">Жизнеописание Пророка</div>
+                    <div class="book-caption" data-i18n="catalog.book.12">Жизнеописание Пророка</div>
                 </div>
             </div>
         </section>
@@ -372,7 +360,7 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=35"></script>
+    <script defer src="js/translations.js?v=36"></script>
     <!-- Firebase SDK загружается в фоне из app.js и не блокирует отрисовку страницы -->
     <script defer src="js/data.js?v=8"></script>
     <!-- Полноценные уроки разделов «Знания» (RU/EN/AR) -->
@@ -383,7 +371,7 @@
     <script defer src="js/app.js?v=14"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/notifications.js?v=58"></script>
+    <script defer src="js/notifications.js?v=63"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

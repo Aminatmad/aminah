@@ -1,39 +1,20 @@
 /* ============================================================
-   AMANAH · «Пророки» — лента из 25 пророков, упомянутых в Коране
+   AMANAH · «Пророки» — лента историй пророков по Корану и достоверной Сунне
    Строит извилистую SVG-линию, равные маркеры и модалку-заглушку.
    Имена локализованы: RU / EN / AR.
-   Адам и остальные 23 пророка ведут на свои карты глав (prophet.html),
-   Мухаммад ﷺ (25-й) — на seerah.html. Порядок карт — из prophet-maps.js.
+   Все истории до последней ведут на свои карты глав (prophet.html),
+    Мухаммад ﷺ — на seerah.html. Порядок карт — из prophet-maps.js.
    ============================================================ */
 (function (window, document) {
     'use strict';
 
-    /* 25 пророков в хронологическом порядке */
+    /* Истории пророков в хронологическом порядке; список открытый */
     var PROPHETS = [
-        { ru: 'Адам',       en: 'Adam',       ar: 'آدم' },
-        { ru: 'Нух',        en: 'Noah',       ar: 'نوح' },
-        { ru: 'Идрис',      en: 'Idris',      ar: 'إدريس' },
-        { ru: 'Худ',        en: 'Hud',        ar: 'هود' },
-        { ru: 'Салих',      en: 'Salih',      ar: 'صالح' },
-        { ru: 'Ибрахим',    en: 'Abraham',    ar: 'إبراهيم' },
-        { ru: 'Лут',        en: 'Lot',        ar: 'لوط' },
-        { ru: 'Исмаил',     en: 'Ishmael',    ar: 'إسماعيل' },
-        { ru: 'Исхак',      en: 'Isaac',      ar: 'إسحاق' },
-        { ru: 'Якуб',       en: 'Jacob',      ar: 'يعقوب' },
-        { ru: 'Юсуф',       en: 'Joseph',     ar: 'يوسف' },
-        { ru: 'Айюб',       en: 'Job',        ar: 'أيوب' },
-        { ru: 'Шуайб',      en: 'Shuayb',     ar: 'شعيب' },
-        { ru: 'Муса',       en: 'Moses',      ar: 'موسى' },
-        { ru: 'Харун',      en: 'Aaron',      ar: 'هارون' },
-        { ru: 'Юнус',       en: 'Jonah',      ar: 'يونس' },
-        { ru: 'Давуд',      en: 'David',      ar: 'داود' },
-        { ru: 'Сулейман',   en: 'Solomon',    ar: 'سليمان' },
-        { ru: 'Ильяс',      en: 'Elijah',     ar: 'إلياس' },
-        { ru: 'Аль-Яса',    en: 'Elisha',     ar: 'اليسع' },
-        { ru: 'Закария',    en: 'Zechariah',  ar: 'زكريا' },
-        { ru: 'Яхья',       en: 'John',       ar: 'يحيى' },
-        { ru: 'Зуль-Кифль', en: 'Dhul-Kifl',  ar: 'ذو الكفل' },
-        { ru: 'Иса',        en: 'Jesus',      ar: 'عيسى' },
+        { ru: 'Адам', en: 'Adam', ar: 'آدم' },
+        { ru: 'Нух', en: 'Noah', ar: 'نوح' },
+        { ru: 'Худ', en: 'Hud', ar: 'هود' },
+        { ru: 'Салих', en: 'Salih', ar: 'صالح' },
+        { ru: 'Ибрахим', en: 'Abraham', ar: 'إبراهيم' },
         { ru: 'Мухаммад',   en: 'Muhammad',   ar: 'محمد' }
     ];
 
@@ -156,7 +137,7 @@
         if (openIndex >= 0) fillModal(openIndex);
     }
 
-    /* ---------- Карты глав остальных 24 пророков ----------
+    /* ---------- Карты глав пророков из списка ----------
        Порядок берём из единого списка js/prophet-maps.js, чтобы
        номера плашек и ключи карт никогда не расходились. */
     function maps() { return window.PROPHET_MAPS || null; }
@@ -189,7 +170,7 @@
         window.location.href = 'prophet.html?p=' + encodeURIComponent(key);
     }
 
-    /* ---------- 25-й пророк открывает старую интерактивную карту Сиры ---------- */
+    /* ---------- Последняя история ведёт на интерактивную карту Сиры ---------- */
     function openSeerah() {
         saveListScroll();
         window.location.href = 'seerah.html';
@@ -268,8 +249,8 @@
                 if (!btn) return;
                 var i = parseInt(btn.getAttribute('data-prophet'), 10);
                 if (isNaN(i)) return;
-                /* 1–24 -> карта глав своего пророка; 25-й (Мухаммад ﷺ)
-                   -> карта Сиры. Если данных нет, остаётся старая заглушка. */
+                /* Все истории, кроме последней, -> карта глав своего пророка;
+                   последняя (Мухаммад ﷺ) -> карта Сиры. Нет данных — заглушка. */
                 if (i === PROPHETS.length - 1) openSeerah();
                 else if (hasMap(i)) openProphetMap(prophetKey(i));
                 else open(i);
@@ -304,6 +285,8 @@
     }
 
     function init() {
+        var countEl = document.getElementById('prophets-count');
+        if (countEl) countEl.textContent = String(PROPHETS.length);
         bind();
         render();
         initParallax();
