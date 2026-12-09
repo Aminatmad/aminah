@@ -30,11 +30,11 @@
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=22">
+    <link rel="stylesheet" href="css/style.css?v=23">
     <link rel="stylesheet" href="css/prophets.css?v=9">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=58">
+    <link rel="manifest" href="manifest.webmanifest?v=63">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -82,8 +82,8 @@
                 </div>
                 <span class="prophets-hero__eyebrow" data-i18n="prophets.eyebrow">AMANAH · ПРОРОКИ</span>
                 <h1 data-i18n="prophets.title">История Пророков</h1>
-                <p data-i18n="prophets.subtitle">25 пророков, упомянутых в Коране</p>
-                <span class="prophets-hero__count"><strong>25</strong> <span data-i18n="prophets.markers">пророков на пути</span></span>
+                <p data-i18n="prophets.subtitle">Непрерывное повествование по Корану и достоверной Сунне</p>
+                <span class="prophets-hero__count"><strong id="prophets-count">—</strong> <span data-i18n="prophets.markers">пророков на пути</span></span>
             </div>
 
             <div class="prophets-feed">
@@ -198,7 +198,7 @@
             <div class="prophets-modal__emblem" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
-            <span class="prophets-modal__num" id="prophets-modal-num">01 / 25</span>
+            <span class="prophets-modal__num" id="prophets-modal-num">01 / —</span>
             <h3 id="prophets-modal-title">Адам</h3>
             <p class="prophets-modal__honor" id="prophets-modal-honor">мир ему</p>
             <p class="prophets-modal__stub" id="prophets-modal-stub">Здесь будет полная история жизни пророка Адам</p>
@@ -340,14 +340,14 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=35"></script>
+    <script defer src="js/translations.js?v=36"></script>
     <script defer src="js/data.js?v=8"></script>
     <script defer src="js/app.js?v=14"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/prophet-maps.js?v=22"></script>
+    <script defer src="js/prophet-maps.js?v=26"></script>
     <script defer src="js/prophets.js?v=11"></script>
-    <script defer src="js/notifications.js?v=58"></script>
+    <script defer src="js/notifications.js?v=63"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 (function (self) {
     'use strict';
 
-    var CACHE = 'amanah-shell-v58';
+    var CACHE = 'amanah-shell-v63';
 
     /* Всё, что нужно приложению целиком. Отсутствующие файлы просто
        пропускаются — install не падает из-за одной картинки. */
