@@ -28,14 +28,14 @@
     <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
     <link rel="dns-prefetch" href="https://securetoken.googleapis.com">
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=23">
-    <link rel="stylesheet" href="css/prophets.css?v=9">
-    <link rel="stylesheet" href="css/prophet-chapter.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="css/style.css?v=26">
+    <link rel="stylesheet" href="css/prophets.css?v=10">
+    <link rel="stylesheet" href="css/prophet-chapter.css?v=3">
 
     <!-- PWA / установка на домашний экран -->
-    <link rel="manifest" href="manifest.webmanifest?v=63">
+    <link rel="manifest" href="manifest.webmanifest?v=70">
     <meta name="theme-color" content="#f5f3ec">
 
     <!-- Иконки для разных устройств -->
@@ -47,8 +47,42 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AMANAH">
+    <link rel="stylesheet" href="css/splash.css?v=3">
 </head>
 <body class="prophets-body prophet-map-body">
+    <!-- ===== SPLASH SCREEN · сборка логотипа AMANAH (чистый CSS/JS) ===== -->
+    <div class="am-splash" id="am-splash" role="status" aria-live="polite" aria-label="AMANAH">
+        <div class="am-splash__bg"></div>
+        <div class="am-splash__glow"></div>
+        <div class="am-splash__stage">
+            <div class="am-splash__puzzle">
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <span class="am-tile"></span>
+                <img class="am-splash__logo" src="images/logo.png" alt="AMANAH">
+            </div>
+            <div class="am-splash__flash"></div>
+            <span class="am-splash__spark"></span>
+            <span class="am-splash__spark"></span>
+            <span class="am-splash__spark"></span>
+            <span class="am-splash__spark"></span>
+            <span class="am-splash__spark"></span>
+            <span class="am-splash__spark"></span>
+        </div>
+        <div class="am-splash__text">
+            <div class="am-splash__word">AMANAH</div>
+            <div class="am-splash__tagline" data-i18n="splash.tagline" data-splash-en="Your guide to Islam" data-splash-ar="دليلك إلى الإسلام">Твой путеводитель в Исламе</div>
+        </div>
+        <div class="am-splash__line"></div>
+    </div>
+    <script src="js/splash.js?v=1"></script>
+
     <div class="container">
         <!-- ШАПКА (разметка не менялась; sticky задаётся в css/prophets.css) -->
         <header class="header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 20px;">
@@ -381,15 +415,15 @@
         <a href="profile.html" class="nav-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Профиль</span></a>
     </nav>
 
-    <script defer src="js/translations.js?v=36"></script>
-    <script defer src="js/data.js?v=8"></script>
+    <script defer src="js/translations.js?v=37"></script>
+    <script defer src="js/data.js?v=9"></script>
     <script defer src="js/app.js?v=14"></script>
     <script defer src="js/firebase-config.js?v=6"></script>
     <script defer src="js/qa-notify.js?v=2"></script>
-    <script defer src="js/prophet-maps.js?v=26"></script>
-    <script defer src="js/prophet-chapters.js?v=26"></script>
+    <script defer src="js/prophet-maps.js?v=27"></script>
+    <script defer src="js/prophet-chapters.js?v=27"></script>
     <script defer src="js/prophet-map.js?v=5"></script>
-    <script defer src="js/notifications.js?v=63"></script>
+    <script defer src="js/notifications.js?v=70"></script>
     <script defer src="js/nav-prefetch.js?v=1"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 (function (self) {
     'use strict';
 
-    var CACHE = 'amanah-shell-v63';
+    var CACHE = 'amanah-shell-v70';
 
     /* Всё, что нужно приложению целиком. Отсутствующие файлы просто
        пропускаются — install не падает из-за одной картинки. */
@@ -21,10 +21,10 @@
         './profile.html', './settings.html', './qa.html', './admin.html',
         './privacy.html', './edit-profile.html', './rekvizity.html',
         './manifest.webmanifest',
-        './css/style.css', './css/premium.css', './css/about.css',
+        './css/style.css', './css/splash.css', './css/premium.css', './css/about.css',
         './css/qa.css', './css/admin.css', './css/sira.css', './css/prophets.css',
          './css/prophet-chapter.css',
-        './js/translations.js', './js/app.js', './js/firebase-config.js',
+        './js/translations.js', './js/splash.js', './js/app.js', './js/firebase-config.js',
         './js/data.js', './js/notifications.js', './js/premium.js',
         './js/qa.js', './js/admin.js', './js/qa-notify.js',
         './js/account-modal.js', './js/about.js', './js/admin-access.js',
