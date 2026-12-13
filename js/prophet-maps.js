@@ -26,7 +26,8 @@
         'nuh',
         'hud',
         'salih',
-        'ibrahim'
+        'ibrahim',
+        'lut'
     ];
 
     var MAPS = {
@@ -126,7 +127,7 @@
 
         ibrahim: {
             name: C("Ибрахим", "Abraham", "إبراهيم"), honor: HONOR,
-            /* 10 глав; список открытый — добавляем по мере файлов */
+            /* 58 глав; список открытый — добавляем по мере файлов */
             chapters: [
                 C("Эпоха Нимрода", "The Age of Nimrod", "عصر النمرود"),
                 C("Отец Азар и мальчик", "Azar the Father and the Boy", "آزر والغلام"),
@@ -137,7 +138,77 @@
                 C("Отцы и предки", "The Forefathers", "الآباء والأجداد"),
                 C("Сара и Лут", "Sara and Lut", "سارة ولوط"),
                 C("Топор над идолами", "The Axe upon the Idols", "الفأس على الأصنام"),
-                C("Что скажет народ", "What the People Will Say", "ماذا يقول القوم")
+                C("Что скажет народ", "What the People Will Say", "ماذا يقول القوم"),
+                C("Осколки на празднике", "Shards at the Feast", "شظايا في يوم العيد"),
+                C("Суд перед толпой", "Trial Before the Crowd", "محاكمة أمام الجموع"),
+                C("Проблеск здравомыслия", "A Flash of Sanity", "وميض من العقل"),
+                C("Они не разговаривают", "They Cannot Speak", "إنها لا تنطق"),
+                C("Спор о Господе", "The Argument About the Lord", "الجدال في الرب"),
+                C("Солнце с запада", "The Sun from the West", "الشمس من المغرب"),
+                C("Месяц дров", "A Month of Firewood", "شهر من الحطب"),
+                C("Вопрос Джибраила", "Gabriel's Question", "سؤال جبريل"),
+                C("У самого пекла", "At the Edge of the Pit", "على حافة الجحيم"),
+                C("Достаточно мне Аллаха", "Allah is enough for me", "حسبي الله"),
+                C("Огонь стал прохладой", "The fire turned cool", "صارت النار برداً"),
+                C("Отец, мать и долгие дни", "A father, a mother, and long days", "أبٌ وأمٌّ وأيامٌ طوال"),
+                C("Жертва, которую не приняли", "An offering refused", "قربانٌ لم يُقبل"),
+                C("Между нами преграда", "A barrier between us", "بيننا حاجزٌ"),
+                C("Армия против горстки", "An army against a handful", "جيشٌ على ثلّةٍ قليلة"),
+                C("Мошка во дворце", "The gnat in the palace", "البعوضة في القصر"),
+                C("Дорога в благословенную землю", "The road to the blessed land", "الطريق إلى الأرض المباركة"),
+                C("Она сестра мне", "She is my sister", "هي أختي"),
+                C("Три приступа во дворце", "Three Attacks in the Palace", "ثلاث نوبات في القصر"),
+                C("Возвращение с Агарью", "Returning with Hajar", "العودة بهاجر"),
+                C("Колодец в Сабе", "The Well at Saba", "البئر في سابا"),
+                C("Исмаил и ревность Сары", "Ismail and Sarah's Jealousy", "إسماعيل وغيرة سارة"),
+                C("На кого ты нас оставляешь?", "To Whom Do You Leave Us?", "على من تتركنا؟"),
+                C("Аллах не бросит нас", "Allah Will Not Forsake Us", "لن يتركنا الله"),
+                C("Мольба на возвышенности", "The Prayer on the Rise", "الدعاء على الرابية"),
+                C("Семь пробегов между холмами", "Seven Runs Between the Hills", "سبع جولات بين التلين"),
+                C("Вода Замзам", "The Water of Zamzam", "ماء زمزم"),
+                C("Джурхум и язык Исмаила", "Jurhum and Ismail's Tongue", "جرهم ولسان إسماعيل"),
+                C("Сын, данный под старость", "The Long-Awaited Son", "ابنٌ وُهب على كبر"),
+                C("Трое перед Иблисом", "Three Hearts Before Iblis", "ثلاثة أمام إبليس"),
+                C("Делай, что тебе велено", "Do What You Are Commanded", "افعل ما تؤمر"),
+                C("Просьбы перед ножом", "Requests Before the Knife", "وصايا الصبي قبل السكين"),
+                C("Нож не режет", "The Knife Would Not Cut", "السكين لا تقطع"),
+                C("Овен вместо сына", "A Ram in His Place", "كبشٌ مكان الابن"),
+                C("Первый порог двери", "The First Threshold", "العتبة الأولى"),
+                C("Порог, который укрепляют", "The Threshold to Keep", "عتبةٌ تُثبَّت"),
+                C("Исмаил становится пророком", "Ismail becomes a prophet", "يصير إسماعيل نبياً"),
+                C("Телёнок, которого не тронули", "The calf no one touched", "العجل الذي لم يُمسّ"),
+                C("Смех Сары", "Sarah laughs", "ضحكة سارة"),
+                C("Вторая миссия гостей", "The guests' second mission", "المهمة الثانية للضيوف"),
+                C("Исхак, Исав и Якуб", "Ishaq, Isaw and Yaqub", "إسحاق وعيسو ويعقوب"),
+                C("Веление строить Дом", "The command to build the House", "الأمر ببناء البيت"),
+                C("Ветер и древний фундамент", "The wind and the ancient foundation", "الريح والأساس القديم"),
+                C("Поднимаем основание Дома", "Raising the foundations of the House", "رفع قواعد البيت"),
+                C("Камень под ногами", "The stone beneath his feet", "الحجر تحت قدميه"),
+                C("Камень в углу", "The stone in the corner", "الحجر في الركن"),
+                C("Зов к паломничеству", "The call to pilgrimage", "النداء إلى الحج"),
+                C("Первый хадж и свитки", "The first pilgrimage and the scrolls", "الحج الأول والصحف")
+            ]
+        },
+
+        lut: {
+            name: C("Лут", "Lut", "لوط"), honor: HONOR,
+            /* 15 глав; список открытый — добавляем по мере файлов */
+            chapters: [
+                C("Два города у Палестины", "Two towns near Palestine", "مدينتان قرب فلسطين"),
+                C("Разбой и сборища", "Highway robbery and gatherings", "قطع الطريق والمجالس"),
+                C("Пришлый пророк, три верующих", "A stranger prophet, three believers", "نبيٌّ غريب وثلاثة مؤمنين"),
+                C("Изгоните их", "Drive them out", "أخرجوهم"),
+                C("Гости у Ибрахима", "Guests at Ibrahim's tent", "ضيوف إبراهيم"),
+                C("Счёт до десяти", "Counting down to ten", "العدّ إلى عشرة"),
+                C("Кроткое сердце Ибрахима", "Ibrahim's tender heart", "قلب إبراهيم الحليم"),
+                C("Миссия к народу Лута", "The mission to Lut's people", "الرسالة إلى قوم لوط"),
+                C("Дочь у ворот", "The Daughter at the Gate", "الابنة عند الباب"),
+                C("Толпа у дома", "The Crowd at the House", "الزحام حول البيت"),
+                C("Мощная опора", "A Strong Support", "الركن الشديد"),
+                C("Выход до рассвета", "The Departure Before Dawn", "الخروج قبل الفجر"),
+                C("Утро, которое пришло", "The Morning That Came", "الصبح الذي جاء"),
+                C("Дорога в Палестину", "The Road to Palestine", "الطريق إلى فلسطين"),
+                C("Нить к последнему посланнику", "The Thread to the Final Messenger", "الخيط إلى خاتم المرسلين")
             ]
         }
     };

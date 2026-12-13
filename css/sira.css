@@ -88,7 +88,7 @@ html[data-theme="dark"] #sira-page {
     font-size: 15px;
     font-weight: 800;
     color: var(--ink);
-    font-family: 'Montserrat', 'Cairo', sans-serif;
+    font-family: "Times New Roman", serif;
 }
 .sira-toc__progress { display: block; font-size: 11.5px; color: var(--ink-soft); }
 
@@ -152,7 +152,7 @@ html[data-theme="dark"] .sira-toc__item.is-active .sira-toc__btn { background: r
 html[dir="rtl"] .sira-toc__btn { text-align: right; }
 html[dir="rtl"] .sira-toc__btn:hover { transform: translateX(-2px); }
 html[dir="rtl"] .sira-toc__title,
-html[dir="rtl"] .sira-toc__kicker { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[dir="rtl"] .sira-toc__kicker { font-family: "Times New Roman", serif; }
 html[dir="rtl"] .sira-toc__item.is-active .sira-toc__btn { box-shadow: inset -3px 0 0 #8a5a1f; }
 
 @media (max-width: 1199px) {
@@ -271,7 +271,7 @@ html[data-theme="dark"] .sira-route-flow { stroke: rgba(255, 240, 200, 0.55); }
 
 .sira-city-label {
     fill: var(--ink);
-    font-family: 'Cairo', 'Montserrat', sans-serif;
+    font-family: "Times New Roman", serif;
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -298,7 +298,7 @@ html[data-theme="dark"] .sira-route-flow { stroke: rgba(255, 240, 200, 0.55); }
 .sira-chapter-label__num,
 .sira-chapter-label__text {
     fill: var(--ink);
-    font-family: 'Montserrat', 'Cairo', sans-serif;
+    font-family: "Times New Roman", serif;
     font-size: 10.5px;
 }
 .sira-chapter-label__num {
@@ -307,7 +307,7 @@ html[data-theme="dark"] .sira-route-flow { stroke: rgba(255, 240, 200, 0.55); }
 }
 .sira-chapter-label__text { font-weight: 600; }
 html[dir="rtl"] .sira-chapter-label__num,
-html[dir="rtl"] .sira-chapter-label__text { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[dir="rtl"] .sira-chapter-label__text { font-family: "Times New Roman", serif; }
 html[data-theme="dark"] .sira-chapter-label__bg { opacity: 0.95; }
 @media (max-width: 768px) {
     .sira-chapter-label__num,
@@ -823,7 +823,7 @@ html[dir="rtl"] .sira-bridge {
     border-radius: 12px 0 0 12px;
     padding: 16px 20px 16px 18px;
 }
-html[dir="rtl"] .sira-bridge::before { font-family: 'Cairo', sans-serif; }
+html[dir="rtl"] .sira-bridge::before { font-family: "Times New Roman", serif; }
 html[data-theme="dark"] .sira-bridge { background: rgba(217, 180, 90, 0.10); border-left-color: #d9b45a; }
 html[data-theme="dark"] .sira-bridge::before { color: #d9b45a; }
 html[data-theme="dark"][dir="rtl"] .sira-bridge { border-right-color: #d9b45a; }

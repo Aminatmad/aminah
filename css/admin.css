@@ -14,7 +14,7 @@
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 html[lang="ar"] .admin-page {
-    font-family: 'Cairo', 'Montserrat', sans-serif;
+    font-family: "Times New Roman", serif;
 }
 
 /* ---------- Hero ---------- */
@@ -236,7 +236,7 @@ html[data-theme="dark"] .admin-auth-state.is-error { background: #3a3220; color:
 .admin-loading__text {
     font-size: 13px; font-weight: 700; letter-spacing: .3px; color: var(--muted);
 }
-html[lang="ar"] .admin-loading { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .admin-loading { font-family: "Times New Roman", serif; }
 
 .admin-stats {
     display: grid;

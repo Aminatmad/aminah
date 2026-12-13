@@ -17,7 +17,7 @@
 
 /* Шрифт для арабского интерфейса */
 html[lang="ar"] .qa-page {
-    font-family: 'Cairo', 'Montserrat', sans-serif;
+    font-family: "Times New Roman", serif;
 }
 
 /* ============================================================
@@ -191,7 +191,7 @@ html[lang="ar"] .qa-compose__label { letter-spacing: 0; }
     box-shadow: 0 0 0 3px rgba(181, 138, 43, .16);
 }
 html[dir="rtl"] .qa-compose__input { text-align: right; }
-html[lang="ar"] .qa-compose__input { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .qa-compose__input { font-family: "Times New Roman", serif; }
 
 .qa-compose__hint {
     margin-top: 8px;
@@ -407,7 +407,7 @@ html[lang="ar"] .qa-item__label { letter-spacing: 0; }
     overflow-wrap: anywhere;
     text-align: start;
 }
-html[lang="ar"] .qa-answer__body { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .qa-answer__body { font-family: "Times New Roman", serif; }
 
 .qa-empty {
     padding: 32px 20px;
@@ -525,7 +525,7 @@ html[data-theme="dark"] .qa-gate__badge { background: #3a3220; color: #f0d68c; b
     letter-spacing: .3px;
     color: var(--muted);
 }
-html[lang="ar"] .qa-loading { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .qa-loading { font-family: "Times New Roman", serif; }
 @media (prefers-reduced-motion: reduce) {
     .qa-loading__spinner { animation-duration: 2.4s; }
 }
@@ -714,7 +714,7 @@ html[dir="rtl"] .qa-entry__cta { white-space: normal; }
 }
 .qa-gate-note svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--gold); }
 html[data-theme="dark"] .qa-gate-note { background: #3a3220; border-color: rgba(217, 180, 90, .35); }
-html[lang="ar"] .qa-gate-note { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .qa-gate-note { font-family: "Times New Roman", serif; }
 
 /* ============================================================
    RTL: весь арабский текст выровнен по правому краю

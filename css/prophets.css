@@ -364,8 +364,8 @@ html[data-theme="dark"] .prophets-backdrop__dunes { opacity: .22; }
     color: var(--gold);
 }
 html[dir="rtl"] .prophet-plate__arrow { transform: scaleX(-1); }
-html[lang="ar"] .prophet-plate__name { font-family: 'Cairo', 'Montserrat', sans-serif; }
-html[lang="ar"] .prophets-hero h1 { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .prophet-plate__name { font-family: "Times New Roman", serif; }
+html[lang="ar"] .prophets-hero h1 { font-family: "Times New Roman", serif; }
 
 .prophet-stop:hover .prophet-plate,
 .prophet-stop:focus-visible .prophet-plate {
@@ -447,7 +447,7 @@ html[data-theme="dark"] .prophet-stop:last-child .prophet-plate {
 html[data-theme="dark"] .prophets-modal .modal-content {
     border-color: rgba(217, 180, 90, .5);
 }
-html[lang="ar"] .prophets-modal h3 { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .prophets-modal h3 { font-family: "Times New Roman", serif; }
 
 /* ---------- 6. Адаптив ---------- */
 @media (max-width: 560px) {
@@ -516,10 +516,10 @@ html[lang="ar"] .prophets-modal h3 { font-family: 'Cairo', 'Montserrat', sans-se
     overflow-wrap: anywhere;
 }
 html[lang="ar"] .prophet-plate--chapter .prophet-plate__name {
-    font-family: 'Cairo', 'Montserrat', sans-serif;
+    font-family: "Times New Roman", serif;
 }
 html[lang="ar"] .prophet-plate__kicker {
-    font-family: 'Cairo', 'Montserrat', sans-serif;
+    font-family: "Times New Roman", serif;
     letter-spacing: 0; text-transform: none;
 }
 

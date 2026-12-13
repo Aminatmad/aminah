@@ -1,0 +1,222 @@
+/* ============================================================
+   AMANAH · Splash Screen (премиальная сборка логотипа)
+   Универсальная тема: тёмно-зелёный / кремовый / золотой.
+   Только transform, opacity, filter и stroke-dashoffset — GPU, без видео.
+   ============================================================ */
+
+.am-splash {
+    --am-green: #012d16;
+    --am-green-2: #034220;
+    --am-gold: #d9b45a;
+    --am-gold-soft: #c9a227;
+    --am-cream: #f5eed6;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 42%, #0a4a26 0%, var(--am-green-2) 42%, var(--am-green) 100%);
+    color: var(--am-cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    pointer-events: auto;
+    opacity: 1;
+    transition: opacity .7s ease, filter .7s ease, transform .7s ease;
+}
+.am-splash.is-leaving {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(1.035);
+    pointer-events: none;
+}
+
+/* Мягкое золотое свечение за знаком */
+.am-splash__glow {
+    position: absolute;
+    width: min(78vw, 460px);
+    height: min(78vw, 460px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,180,90,.30) 0%, rgba(217,180,90,.09) 42%, transparent 70%);
+    animation: amGlow 3.2s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* Тонкая золотая сетка-орнамент на фоне */
+.am-splash__bg {
+    position: absolute;
+    inset: -20%;
+    background-image:
+        linear-gradient(rgba(217,180,90,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217,180,90,.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
+    opacity: 0;
+    animation: amFade .9s ease .1s forwards;
+}
+
+.am-splash__stage {
+    position: relative;
+    width: min(58vw, 220px);
+    height: min(58vw, 220px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== СБОРКА ИЗ ФРАГМЕНТОВ НАСТОЯЩЕГО ЛОГОТИПА =====
+   Девять плиток показывают разные участки ОДНОГО images/logo.png
+   через background-size / background-position, а затем слетаются
+   в центр и складываются в цельный логотип (эффект пазла). */
+.am-splash__puzzle {
+    --am-size: min(58vw, 220px);
+    --am-tile: calc(var(--am-size) / 3);
+    position: relative;
+    width: var(--am-size);
+    height: var(--am-size);
+}
+.am-tile {
+    position: absolute;
+    left: calc(var(--am-tile) * var(--c));
+    top: calc(var(--am-tile) * var(--r));
+    width: var(--am-tile);
+    height: var(--am-tile);
+    background-image: url('../images/logo.png');
+    background-repeat: no-repeat;
+    background-size: var(--am-size) var(--am-size);
+    background-position: calc(var(--am-tile) * var(--c) * -1) calc(var(--am-tile) * var(--r) * -1);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: amTileIn .85s cubic-bezier(.22,1,.36,1) var(--d) both,
+               amTileOut .45s ease 1.2s forwards;
+}
+/* Позиция плитки в пазле + направление, откуда она прилетает */
+.am-tile:nth-child(1) { --c:0; --r:0; --tx:-130px; --ty:-120px; --rot:-42deg; --d:.08s; }
+.am-tile:nth-child(2) { --c:1; --r:0; --tx:0px;    --ty:-150px; --rot:18deg;  --d:.14s; }
+.am-tile:nth-child(3) { --c:2; --r:0; --tx:130px;  --ty:-120px; --rot:42deg;  --d:.20s; }
+.am-tile:nth-child(4) { --c:0; --r:1; --tx:-160px; --ty:0px;    --rot:-28deg; --d:.26s; }
+.am-tile:nth-child(5) { --c:1; --r:1; --tx:0px;    --ty:0px;    --rot:0deg;   --d:.32s; }
+.am-tile:nth-child(6) { --c:2; --r:1; --tx:160px;  --ty:0px;    --rot:28deg;  --d:.38s; }
+.am-tile:nth-child(7) { --c:0; --r:2; --tx:-130px; --ty:120px;  --rot:-38deg; --d:.44s; }
+.am-tile:nth-child(8) { --c:1; --r:2; --tx:0px;    --ty:150px;  --rot:-18deg; --d:.50s; }
+.am-tile:nth-child(9) { --c:2; --r:2; --tx:130px;  --ty:120px;  --rot:38deg;  --d:.56s; }
+
+/* Цельный логотип: «швы» пазла исчезают после сборки */
+.am-splash__logo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(.82);
+    filter: drop-shadow(0 0 24px rgba(217,180,90,.45));
+    animation: amLogoIn .5s ease 1.3s forwards;
+}
+.am-splash__flash {
+    position: absolute;
+    width: 46%;
+    height: 46%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,238,214,.95) 0%, rgba(217,180,90,.55) 35%, transparent 72%);
+    opacity: 0;
+    animation: amFlash .6s ease-out 1.05s forwards;
+}
+.am-splash__spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: var(--am-gold);
+    box-shadow: 0 0 9px 2px rgba(217,180,90,.75);
+    opacity: 0;
+    animation: amSpark .95s ease-out 1.02s both;
+}
+.am-splash__spark:nth-of-type(1) { --sx:-118px; --sy:-24px; }
+.am-splash__spark:nth-of-type(2) { --sx:-84px;  --sy:-92px; }
+.am-splash__spark:nth-of-type(3) { --sx:20px;   --sy:-124px; }
+.am-splash__spark:nth-of-type(4) { --sx:116px;  --sy:-58px; }
+.am-splash__spark:nth-of-type(5) { --sx:98px;   --sy:86px; }
+.am-splash__spark:nth-of-type(6) { --sx:-92px;  --sy:92px; }
+
+.am-splash__text {
+    position: relative;
+    margin-top: 26px;
+    text-align: center;
+    padding: 0 22px;
+}
+.am-splash__word {
+    font-size: clamp(24px, 7vw, 34px);
+    font-weight: 700;
+    letter-spacing: .62em;
+    text-indent: .62em;
+    color: var(--am-cream);
+    opacity: 0;
+    animation: amWordIn .8s cubic-bezier(.22,1,.36,1) 1.45s forwards;
+    text-shadow: 0 2px 18px rgba(217,180,90,.35);
+}
+.am-splash__tagline {
+    margin-top: 12px;
+    font-family: 'Montserrat', -apple-system, 'Segoe UI', sans-serif;
+    font-size: clamp(11px, 3.1vw, 13px);
+    font-weight: 500;
+    letter-spacing: .16em;
+    color: var(--am-gold);
+    opacity: 0;
+    animation: amTagIn .7s ease 1.72s forwards;
+}
+html[lang="ar"] .am-splash__tagline { font-family: "Times New Roman", serif; letter-spacing: 0; }
+.am-splash__line {
+    margin-top: 20px;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--am-gold-soft), transparent);
+    animation: amLineIn .7s ease 1.75s forwards;
+}
+
+@keyframes amFade { to { opacity: 1; } }
+@keyframes amGlow {
+    0%, 100% { transform: scale(.92); opacity: .65; }
+    50%      { transform: scale(1.08); opacity: 1; }
+}
+@keyframes amTileIn {
+    from { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.72); }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes amTileOut { to { opacity: 0; } }
+@keyframes amLogoIn { to { opacity: 1; transform: scale(1); } }
+@keyframes amFlash {
+    0%   { opacity: 0; transform: scale(.55); }
+    35%  { opacity: .9; transform: scale(1.15); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes amSpark {
+    0%   { opacity: 0; transform: translate(0,0) scale(.4); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1.1); }
+}
+@keyframes amWordIn {
+    from { opacity: 0; transform: translateY(16px); letter-spacing: .9em; text-indent: .9em; }
+    to   { opacity: 1; transform: translateY(0); letter-spacing: .62em; text-indent: .62em; }
+}
+@keyframes amTagIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes amLineIn { to { width: min(46vw, 180px); } }
+
+/* Уважаем системную настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+    .am-splash *, .am-splash *::before, .am-splash *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .12s !important;
+    }
+    .am-splash__glow { animation: none; opacity: .7; }
+}

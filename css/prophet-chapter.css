@@ -141,7 +141,7 @@ html[data-theme="dark"] .pm-ayah {
     text-align: start;
     unicode-bidi: isolate;
     margin: 0 0 12px;
-    font-family: 'Cairo', 'Amiri', serif;
+    font-family: "Times New Roman", serif;
     font-size: 21px;
     line-height: 2;
     color: var(--primary);
@@ -192,7 +192,7 @@ html[data-theme="dark"] .pm-hadith {
     text-align: start;
     unicode-bidi: isolate;
     margin: 0 0 12px;
-    font-family: 'Cairo', 'Amiri', serif;
+    font-family: "Times New Roman", serif;
     font-size: 19px;
     line-height: 2;
     color: var(--primary);
@@ -300,7 +300,7 @@ html[lang="ar"] .pm-advice p,
 html[lang="ar"] .pm-story p,
 html[lang="ar"] .pm-bridge p,
 html[lang="ar"] .pm-chapter__map,
-html[lang="ar"] .pm-nav__btn { font-family: 'Cairo', 'Montserrat', sans-serif; }
+html[lang="ar"] .pm-nav__btn { font-family: "Times New Roman", serif; }
 html[lang="ar"] .pm-advice__label,
 html[lang="ar"] .pm-bridge__label { letter-spacing: 0; text-transform: none; }
 
